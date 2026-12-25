@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>SAIDINA EXTREME 20×20 — Online &amp; Solo (v2.1)</title>
+  <title>SAIDINA EXTREME 20×20 — Online &amp; Solo (v2.2)</title>
 
   <!-- Fon Moden & Retro -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -35,7 +35,7 @@
       --amber: #f59e0b;
       --blue: #38bdf8;
       --purple: #a855f7;
-      --board-size: 1720px;
+      --board-size: 1800px;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -976,7 +976,7 @@
     <div class="lobby-card">
       <div class="brand-head">
         <h1>SAIDINA EXTREME</h1>
-        <div class="sub">20×20 • 80 PETAK • ONLINE &amp; SOLO v2.1</div>
+        <div class="sub">20×20 • 80 PETAK • ONLINE &amp; SOLO v2.2 (GRID 21×21)</div>
         <p>Modal RM20,000 • Had Tunai RM50,000 • 2× Dadu D12 • Stok 60/24</p>
       </div>
 
@@ -1183,7 +1183,7 @@
       <div class="card">
         <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
           <div style="min-width:0;">
-            <div id="modeTitle" style="font-weight:900; font-size:0.86rem; color:#fde047;">SAIDINA EXTREME v2.1</div>
+            <div id="modeTitle" style="font-weight:900; font-size:0.86rem; color:#fde047;">SAIDINA EXTREME v2.2</div>
             <div id="modeSub" style="font-size:0.7rem; color:var(--muted);">Mod Uji Sendiri</div>
           </div>
           <button class="btn btn-sec btn-sm" onclick="promptLeaveGame()">🚪 Keluar</button>
@@ -1330,7 +1330,7 @@
   let barterTargetId = null;
   let lastAutoPromptKey = '';
 
-  const BOARD_PX = 1720;
+  const BOARD_PX = 1800;
   const cam = {
     x: 0, y: 0, scale: 0.45,
     dragging: false, moved: false,
@@ -1477,7 +1477,7 @@
       winnerId: null,
       lastBanner: { msg: '🛡️ Pusingan 1: Semua pemain bermula dengan RM20,000 (bebas beli, sewa, kad & cukai hingga melepasi #0 MULA).', type: 'ok' },
       lastToast: null,
-      logs: [{ msg: '🚀 SAIDINA EXTREME 20×20 (v2.1) dimulakan! Modal RM20,000 • Had Tunai RM50,000 • Stok 60 Rumah / 24 Hotel.', cls: 'good' }]
+      logs: [{ msg: '🚀 SAIDINA EXTREME 20×20 (v2.2) dimulakan! Modal RM20,000 • Had Tunai RM50,000 • Stok 60 Rumah / 24 Hotel.', cls: 'good' }]
     };
   }
 
@@ -1697,8 +1697,9 @@
       else if (t.type === 'special') cls += ' tile-special';
 
       el.className = cls;
-      el.style.gridRow = row;
-      el.style.gridColumn = col;
+      el.style.gridRow = String(row);
+      el.style.gridColumn = String(col);
+      el.dataset.grid = `${row},${col}`;
       el.onclick = () => {
         if (!cam.moved) openTileDeedModal(t.idx);
       };
