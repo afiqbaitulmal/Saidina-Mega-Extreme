@@ -3,17 +3,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>SAIDINA EXTREME 20×20 — Online &amp; Solo (v2.0)</title>
+  <title>SAIDINA EXTREME 20×20 — Online &amp; Solo (v2.1)</title>
 
   <!-- Fon Moden & Retro -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Outfit:wght@500;700;800;900&display=swap" rel="stylesheet" />
 
-  <!-- Pustaka MQTT (untuk Online Multiplayer Lobby 3-Server Auto-Failover) -->
-  <script src="https://unpkg.com/mqtt@4.3.7/dist/mqtt.min.js"></script>
+  <!-- Pustaka MQTT (jsDelivr lebih stabil untuk Online Multiplayer 3-Server Auto-Failover) -->
+  <script src="https://cdn.jsdelivr.net/npm/mqtt@4.3.7/dist/mqtt.min.js"></script>
 
-  <!-- 6 Fail Modul SAIDINA EXTREME 20x20 (mesti berada dalam folder sama di GitHub Pages) -->
+  <!-- Pautan ke kesemua 6 Fail Modul SAIDINA EXTREME 20x20 (folder sama di GitHub Pages) -->
   <script src="kat1_tanah_gaji.js"></script>
   <script src="kat2_pengangkutan_utiliti.js"></script>
   <script src="kat3_kad_acara.js"></script>
@@ -23,18 +23,19 @@
 
   <style>
     :root {
-      --bg: #070b12;
-      --panel: #101724;
-      --panel-2: #172133;
-      --border: #25334a;
+      --bg: #080c14;
+      --panel: #111827;
+      --panel-2: #192336;
+      --border: #28354d;
       --text: #f1f5f9;
       --muted: #94a3b8;
       --gold: #facc15;
       --green: #22c55e;
       --red: #ef4444;
+      --amber: #f59e0b;
       --blue: #38bdf8;
       --purple: #a855f7;
-      --board-size: 1600px;
+      --board-size: 1640px;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -57,46 +58,50 @@
       align-items: center;
       justify-content: center;
       padding: 16px;
-      background: radial-gradient(circle at 20% 15%, rgba(56, 189, 248, 0.16), transparent 45%),
-                  radial-gradient(circle at 80% 85%, rgba(250, 204, 21, 0.14), transparent 45%),
-                  #070b12;
+      background: radial-gradient(circle at 18% 12%, rgba(34, 197, 94, 0.16), transparent 46%),
+                  radial-gradient(circle at 82% 88%, rgba(250, 204, 21, 0.15), transparent 46%),
+                  #080c14;
       z-index: 40;
     }
 
     .lobby-card {
       width: 100%;
       max-width: 500px;
-      background: rgba(16, 23, 36, 0.96);
+      background: rgba(17, 24, 39, 0.97);
       border: 1px solid var(--border);
       border-radius: 20px;
       padding: 22px;
       box-shadow: 0 28px 70px rgba(0, 0, 0, 0.72);
     }
 
-    .brand-head { text-align: center; margin-bottom: 16px; }
+    .brand-head { text-align: center; margin-bottom: 14px; }
     .brand-head h1 {
       font-family: 'Chakra Petch', sans-serif;
-      font-size: 1.85rem;
+      font-size: 1.9rem;
       font-weight: 700;
       letter-spacing: 2px;
-      background: linear-gradient(135deg, #fde047, #f97316, #ef4444);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+      color: #ef4444;
+      text-shadow: 2px 2px 0 #fef08a, 0 6px 18px rgba(0, 0, 0, 0.6);
     }
     .brand-head .sub {
-      font-size: 0.75rem;
-      letter-spacing: 2.2px;
-      color: #7dd3fc;
+      display: inline-block;
+      margin-top: 6px;
+      background: #1e293b;
+      color: #fde047;
+      border: 1px solid rgba(250, 204, 21, 0.45);
+      font-size: 0.7rem;
       font-weight: 800;
-      margin-top: 2px;
+      letter-spacing: 1.8px;
+      padding: 3px 10px;
+      border-radius: 999px;
     }
-    .brand-head p { font-size: 0.78rem; color: var(--muted); margin-top: 4px; }
+    .brand-head p { font-size: 0.76rem; color: var(--muted); margin-top: 6px; }
 
     .tabs {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 6px;
-      background: #080d16;
+      background: #090e18;
       padding: 5px;
       border-radius: 12px;
       border: 1px solid var(--border);
@@ -108,20 +113,21 @@
       color: var(--muted);
       padding: 9px 6px;
       border-radius: 8px;
+      font-family: inherit;
       font-weight: 800;
       font-size: 0.78rem;
       cursor: pointer;
       transition: 0.15s;
     }
     .tab-btn.active {
-      background: linear-gradient(135deg, #1d4ed8, #4f46e5);
+      background: linear-gradient(135deg, #16a34a, #047857);
       color: #fff;
     }
 
     .field { margin-bottom: 11px; }
     .field label {
       display: block;
-      font-size: 0.72rem;
+      font-size: 0.71rem;
       color: var(--muted);
       font-weight: 700;
       text-transform: uppercase;
@@ -135,26 +141,25 @@
       border: 1px solid var(--border);
       background: #090e18;
       color: #fff;
-      font-size: 0.88rem;
+      font-size: 0.87rem;
       font-family: inherit;
       outline: none;
     }
     .field input:focus, .field select:focus { border-color: var(--gold); }
-
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 
     .banner {
       padding: 9px 12px;
       border-radius: 10px;
-      font-size: 0.79rem;
+      font-size: 0.78rem;
       line-height: 1.4;
       margin-bottom: 10px;
       border: 1px solid var(--border);
-      background: rgba(15, 23, 42, 0.85);
+      background: rgba(15, 23, 42, 0.88);
     }
     .banner.ok { border-color: rgba(34, 197, 94, 0.55); background: rgba(20, 83, 45, 0.35); color: #bbf7d0; }
-    .banner.danger { border-color: rgba(239, 68, 68, 0.6); background: rgba(127, 29, 29, 0.38); color: #fecaca; }
-    .banner.warn { border-color: rgba(250, 204, 21, 0.55); background: rgba(113, 63, 18, 0.35); color: #fef08a; }
+    .banner.danger { border-color: rgba(239, 68, 68, 0.65); background: rgba(127, 29, 29, 0.4); color: #fecaca; }
+    .banner.warn { border-color: rgba(250, 204, 21, 0.55); background: rgba(113, 63, 18, 0.36); color: #fef08a; }
     .banner.info { border-color: rgba(56, 189, 248, 0.5); background: rgba(12, 74, 110, 0.32); color: #bae6fd; }
 
     .btn {
@@ -166,13 +171,13 @@
       color: #fff;
       font-family: inherit;
       font-weight: 800;
-      font-size: 0.86rem;
+      font-size: 0.85rem;
       cursor: pointer;
       transition: 0.14s;
     }
     .btn:hover:not(:disabled) { filter: brightness(1.08); transform: translateY(-1px); }
-    .btn:disabled { opacity: 0.42; cursor: not-allowed; transform: none; }
-    .btn-gold { background: linear-gradient(135deg, #eab308, #f97316); color: #090d16; }
+    .btn:disabled { opacity: 0.4; cursor: not-allowed; transform: none; }
+    .btn-gold { background: linear-gradient(135deg, #facc15, #f97316); color: #090d16; }
     .btn-green { background: linear-gradient(135deg, #16a34a, #059669); color: #fff; }
     .btn-red { background: linear-gradient(135deg, #dc2626, #991b1b); color: #fff; }
     .btn-purple { background: linear-gradient(135deg, #7c3aed, #5b21b6); color: #fff; }
@@ -180,7 +185,7 @@
     .btn-sm { width: auto; padding: 6px 10px; font-size: 0.74rem; border-radius: 8px; }
 
     .room-panel {
-      background: #080d16;
+      background: #090e18;
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 12px;
@@ -211,7 +216,7 @@
       width: 14px;
       height: 14px;
       border-radius: 50%;
-      border: 2px solid rgba(255, 255, 255, 0.7);
+      border: 2px solid rgba(255, 255, 255, 0.75);
       display: inline-block;
       flex-shrink: 0;
     }
@@ -220,7 +225,7 @@
     /* ==================== 2. SUSUN ATUR PERMAINAN ==================== */
     .app-shell {
       display: grid;
-      grid-template-columns: 1fr 370px;
+      grid-template-columns: 1fr 375px;
       width: 100vw;
       height: 100vh;
       overflow: hidden;
@@ -238,7 +243,7 @@
       width: 100%;
       height: 100%;
       overflow: hidden;
-      background: radial-gradient(circle at center, #0f1b2e 0%, #05080f 100%);
+      background: radial-gradient(circle at center, #112219 0%, #060b0f 100%);
       touch-action: none;
       cursor: grab;
       user-select: none;
@@ -254,24 +259,24 @@
       transform-origin: 0 0;
       will-change: transform;
     }
-    .camera-stage.smooth { transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1); }
+    .camera-stage.smooth { transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1); }
 
-    /* Kawalan Kamera Terapung */
     .cam-controls {
       position: absolute;
       top: 10px;
       left: 10px;
-      z-index: 18;
+      z-index: 20;
       display: flex;
       gap: 6px;
       flex-wrap: wrap;
     }
     .cam-btn {
-      background: rgba(15, 23, 42, 0.88);
+      background: rgba(15, 23, 42, 0.9);
       border: 1px solid var(--border);
       color: #f8fafc;
       padding: 6px 10px;
       border-radius: 9px;
+      font-family: inherit;
       font-size: 0.74rem;
       font-weight: 800;
       cursor: pointer;
@@ -279,16 +284,15 @@
     }
     .cam-btn.active { border-color: var(--gold); color: var(--gold); }
 
-    /* Kad Pendaratan Terapung */
     .landing-toast {
       position: absolute;
       bottom: 12px;
       left: 50%;
       transform: translateX(-50%);
-      z-index: 18;
+      z-index: 20;
       max-width: 92%;
-      background: rgba(10, 15, 26, 0.94);
-      border: 1px solid var(--gold);
+      background: rgba(10, 15, 26, 0.95);
+      border: 1.5px solid var(--gold);
       border-radius: 14px;
       padding: 9px 14px;
       display: flex;
@@ -301,7 +305,7 @@
     .landing-toast .lt-title { font-size: 0.84rem; font-weight: 900; color: #fde047; }
     .landing-toast .lt-sub { font-size: 0.74rem; color: #cbd5e1; }
 
-    /* ==================== 3. PAPAN 20x20 (80 PETAK) ==================== */
+    /* ==================== 3. PAPAN 20x20 KLASIK SAIDINA EXTREME ==================== */
     .board-grid {
       position: relative;
       width: 100%;
@@ -311,15 +315,15 @@
       grid-template-rows: repeat(20, 1fr);
       gap: 2px;
       padding: 6px;
-      background: #0b1322;
-      border: 4px solid #334155;
+      background: #14261a;
+      border: 5px solid #365314;
       border-radius: 14px;
-      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.8);
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.82);
     }
 
     .tile {
       position: relative;
-      background: #e6f0d8;
+      background: #eef6e0;
       color: #0f172a;
       border-radius: 4px;
       display: flex;
@@ -328,16 +332,16 @@
       align-items: center;
       overflow: hidden;
       cursor: pointer;
-      padding: 2px;
+      padding: 0 1px 4px;
       border: 1px solid rgba(15, 23, 42, 0.35);
       transition: transform 0.12s, box-shadow 0.15s;
     }
     .tile:hover { z-index: 6; box-shadow: 0 0 0 2px #facc15; }
     .tile.landing-glow {
       z-index: 8;
-      box-shadow: 0 0 0 3px #facc15, 0 0 22px rgba(250, 204, 21, 0.85);
+      box-shadow: 0 0 0 3px #facc15, 0 0 24px rgba(250, 204, 21, 0.9);
     }
-    .tile.mortgaged { filter: grayscale(0.75) brightness(0.75); }
+    .tile.mortgaged { filter: grayscale(0.75) brightness(0.76); }
     .tile.mortgaged::after {
       content: 'GADAI';
       position: absolute;
@@ -345,17 +349,15 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      background: rgba(153, 27, 27, 0.62);
+      background: rgba(153, 27, 27, 0.66);
       color: #fff;
       font-size: 10px;
       font-weight: 900;
       letter-spacing: 0.7px;
-      z-index: 6;
+      z-index: 7;
       pointer-events: none;
     }
-    .tile.frozen {
-      box-shadow: inset 0 0 0 2px #38bdf8, 0 0 14px rgba(56, 189, 248, 0.55);
-    }
+    .tile.frozen { box-shadow: inset 0 0 0 2px #38bdf8, 0 0 14px rgba(56, 189, 248, 0.55); }
     .tile.frozen::before {
       content: '🧊 BEKU';
       position: absolute;
@@ -363,23 +365,24 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      background: rgba(14, 116, 144, 0.58);
+      background: rgba(14, 116, 144, 0.62);
       color: #e0f2fe;
-      font-size: 9px;
+      font-size: 9.5px;
       font-weight: 900;
-      z-index: 7;
+      z-index: 8;
       pointer-events: none;
     }
 
-    .tile-corner { background: linear-gradient(145deg, #fef08a, #f59e0b); }
-    .tile-jail { background: linear-gradient(145deg, #cbd5e1, #64748b); color: #0f172a; }
+    /* Warna Khusus Petak Sudut & Kategori */
+    .tile-corner { background: linear-gradient(145deg, #d9ebb8, #a3e635); }
+    .tile-jail { background: linear-gradient(145deg, #e2e8f0, #94a3b8); color: #0f172a; }
     .tile-split { background: linear-gradient(145deg, #bae6fd, #0284c7); color: #fff; }
     .tile-gojail { background: linear-gradient(145deg, #fca5a5, #dc2626); color: #fff; }
     .tile-decision { background: #dbeafe; }
     .tile-extreme { background: linear-gradient(145deg, #f3e8ff, #c084fc); }
     .tile-tax { background: #fee2e2; }
     .tile-trap { background: #ffedd5; }
-    .tile-special { background: linear-gradient(145deg, #fef3c7, #fde68a); }
+    .tile-special { background: linear-gradient(145deg, #fef3c7, #fde047); }
 
     .t-idx {
       position: absolute;
@@ -387,51 +390,63 @@
       left: 2px;
       font-size: 8px;
       font-weight: 900;
-      opacity: 0.55;
+      opacity: 0.58;
       pointer-events: none;
+      z-index: 3;
     }
-    .t-bar {
+
+    /* Bar Warna & Lencana Rumah/Hotel Jelas (Gaya Klasik Saidina) */
+    .color-bar {
       width: 100%;
-      height: 15px;
-      border-bottom: 1px solid rgba(0, 0, 0, 0.3);
+      height: 21px;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.35);
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 2px;
       flex-shrink: 0;
+      padding: 0 2px;
     }
-    .pip-house {
-      width: 8px;
-      height: 8px;
-      background: #16a34a;
-      border: 1.5px solid #fff;
-      border-radius: 2px;
+    .bld-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10px;
+      font-weight: 900;
+      line-height: 1;
+      padding: 2px 4px;
+      border-radius: 4px;
+      white-space: nowrap;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
     }
-    .pip-hotel {
-      width: 14px;
-      height: 9px;
-      background: #dc2626;
-      border: 1.5px solid #fde047;
-      border-radius: 2px;
+    .bld-house {
+      background: #14532d;
+      color: #fef08a;
+      border: 1px solid #86efac;
     }
-    .t-ico { font-size: 16px; line-height: 1; margin-top: 2px; }
+    .bld-hotel {
+      background: #991b1b;
+      color: #fde047;
+      border: 1px solid #fde047;
+    }
+
+    .t-ico { font-size: 18px; line-height: 1; margin-top: 4px; }
     .t-name {
-      font-size: 8.5px;
+      font-size: 8.8px;
       font-weight: 900;
       text-align: center;
-      line-height: 1.08;
-      padding: 0 2px;
+      line-height: 1.06;
+      padding: 1px 2px 0;
       word-break: break-word;
     }
     .t-price {
-      font-size: 8px;
+      font-size: 8.2px;
       font-weight: 800;
-      color: #334155;
-      padding-bottom: 4px;
+      color: #1e293b;
+      padding-bottom: 2px;
     }
-    .tile-split .t-price, .tile-gojail .t-price { color: rgba(255, 255, 255, 0.92); }
+    .tile-split .t-price, .tile-gojail .t-price { color: rgba(255, 255, 255, 0.94); }
 
-    .t-owner {
+    .owner-strip {
       position: absolute;
       bottom: 0;
       left: 0;
@@ -440,65 +455,69 @@
       pointer-events: none;
     }
 
-    /* Tengah Papan 20x20 (grid 2..20) */
+    /* Tengah Papan 20x20 — Felt Hijau Klasik Saidina + Extreme Vault & Arena */
     .board-center {
       grid-row: 2 / 20;
       grid-column: 2 / 20;
-      background: radial-gradient(circle at center, #13253e 0%, #0b1525 65%, #070d18 100%);
+      background: radial-gradient(circle at center, #b7df93 0%, #89bc61 52%, #528238 100%);
       border-radius: 10px;
-      border: 2px solid #243652;
+      border: 3px solid #365314;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: space-between;
-      padding: 54px 44px;
-      color: #f8fafc;
+      padding: 52px 44px;
+      color: #0f172a;
       position: relative;
       overflow: hidden;
     }
 
-    .center-hero { text-align: center; }
-    .center-hero h1 {
+    .center-logo { text-align: center; transform: rotate(-4deg); }
+    .center-logo h1 {
       font-family: 'Chakra Petch', sans-serif;
-      font-size: 76px;
+      font-size: 82px;
       font-weight: 700;
-      letter-spacing: 8px;
+      letter-spacing: 7px;
       line-height: 1;
-      background: linear-gradient(135deg, #fde047 0%, #fb923c 50%, #f87171 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      filter: drop-shadow(0 8px 24px rgba(250, 204, 21, 0.2));
+      color: #b91c1c;
+      text-shadow: 4px 4px 0 #fef08a, 0 10px 22px rgba(0, 0, 0, 0.35);
     }
-    .center-hero .sub {
-      font-size: 20px;
-      font-weight: 800;
-      letter-spacing: 6px;
-      color: #7dd3fc;
-      margin-top: 8px;
-    }
-    .center-badges {
-      display: flex;
-      gap: 12px;
-      justify-content: center;
-      flex-wrap: wrap;
-      margin-top: 18px;
-    }
-    .c-badge {
-      background: rgba(30, 41, 59, 0.85);
-      border: 1px solid #334155;
+    .center-logo .sub-pill {
+      display: inline-block;
+      margin-top: 10px;
+      background: #0f172a;
       color: #fde047;
-      padding: 7px 16px;
-      border-radius: 999px;
-      font-size: 14px;
+      font-size: 18px;
       font-weight: 800;
-      letter-spacing: 1px;
+      letter-spacing: 4px;
+      padding: 6px 22px;
+      border-radius: 999px;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3);
     }
 
-    .center-mid {
+    .center-badges {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 16px;
+    }
+    .c-badge {
+      background: rgba(15, 23, 42, 0.86);
+      border: 1px solid rgba(254, 240, 138, 0.45);
+      color: #fef08a;
+      padding: 7px 15px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 800;
+      letter-spacing: 0.8px;
+    }
+
+    .center-middle-stack {
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 24px;
+      gap: 22px;
       width: 100%;
     }
 
@@ -506,31 +525,34 @@
       display: flex;
       align-items: center;
       gap: 22px;
-      padding: 22px 38px;
+      padding: 20px 38px;
       border-radius: 22px;
-      background: linear-gradient(135deg, rgba(161, 98, 7, 0.35), rgba(15, 23, 42, 0.9));
-      border: 2px solid #eab308;
-      box-shadow: 0 0 42px rgba(234, 179, 8, 0.25);
+      background: linear-gradient(135deg, rgba(15, 23, 42, 0.94), rgba(66, 32, 6, 0.92));
+      border: 3px solid #facc15;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.42);
+      color: #fff;
     }
     .peti-vault.pulse { animation: vaultPulse 0.6s ease; }
     @keyframes vaultPulse {
       0% { transform: scale(1); }
-      45% { transform: scale(1.06); box-shadow: 0 0 65px rgba(250, 204, 21, 0.65); }
+      45% { transform: scale(1.06); box-shadow: 0 0 60px rgba(250, 204, 21, 0.85); }
       100% { transform: scale(1); }
     }
     .peti-ico { font-size: 58px; }
     .peti-lbl { font-size: 15px; font-weight: 800; letter-spacing: 2px; color: #fde047; }
-    .peti-amt { font-family: 'Chakra Petch', sans-serif; font-size: 52px; font-weight: 700; color: #fff; line-height: 1.05; }
+    .peti-amt { font-family: 'Chakra Petch', sans-serif; font-size: 54px; font-weight: 700; color: #fff; line-height: 1.05; }
     .peti-note { font-size: 13px; color: #cbd5e1; margin-top: 2px; }
 
     .dice-arena {
       display: flex;
       align-items: center;
-      gap: 32px;
-      padding: 24px 44px;
-      background: rgba(15, 23, 42, 0.9);
-      border: 2px solid #334155;
+      gap: 30px;
+      padding: 22px 42px;
+      background: rgba(15, 23, 42, 0.92);
+      border: 2px solid rgba(255, 255, 255, 0.2);
       border-radius: 22px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.4);
+      color: #fff;
     }
     .d12-die {
       width: 92px;
@@ -544,7 +566,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: inset 0 -6px 0 #94a3b8, 0 10px 24px rgba(0, 0, 0, 0.55);
+      box-shadow: inset 0 -6px 0 #94a3b8, 0 10px 22px rgba(0, 0, 0, 0.5);
       border: 2px solid #facc15;
     }
     .d12-die.rolling { animation: shake 0.12s infinite alternate; }
@@ -554,82 +576,99 @@
     }
     .arena-meta { display: flex; flex-direction: column; gap: 6px; }
     .arena-turn { font-size: 24px; font-weight: 900; color: #f8fafc; }
-    .arena-sub { font-size: 15px; color: #94a3b8; font-weight: 700; }
+    .arena-sub { font-size: 15px; color: #cbd5e1; font-weight: 700; }
 
-    .stock-bar {
+    .bank-stock {
       display: flex;
-      gap: 18px;
+      gap: 16px;
       flex-wrap: wrap;
       justify-content: center;
     }
     .stock-pill {
       background: rgba(15, 23, 42, 0.88);
-      border: 1px solid #334155;
+      border: 1px solid rgba(255, 255, 255, 0.18);
       padding: 10px 22px;
-      border-radius: 12px;
+      border-radius: 999px;
       font-size: 16px;
       font-weight: 800;
-      color: #e2e8f0;
+      color: #f8fafc;
     }
 
-    /* Overlay Token Pemain */
+    .center-legend {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .legend-chip {
+      background: rgba(15, 23, 42, 0.82);
+      color: #e2e8f0;
+      padding: 7px 14px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      font-weight: 800;
+    }
+
+    /* Overlay Token Pemain Berkontras Tinggi */
     .tokens-overlay {
       position: absolute;
       inset: 0;
       pointer-events: none;
-      z-index: 12;
+      z-index: 14;
     }
-    .p-token {
+    .board-token {
       position: absolute;
-      width: 28px;
-      height: 28px;
+      width: 30px;
+      height: 30px;
       border-radius: 50%;
-      border: 3px solid #fff;
-      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.85);
+      border: 3px solid #ffffff;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.88), 0 0 0 1px rgba(0, 0, 0, 0.7);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 10px;
+      font-size: 10.5px;
       font-weight: 900;
       color: #fff;
       text-shadow: 0 1px 2px rgba(0, 0, 0, 0.9);
       transform: translate(-50%, -50%);
-      transition: left 0.14s linear, top 0.14s linear, transform 0.14s ease;
+      transition: left 0.14s linear, top 0.14s linear, transform 0.16s ease;
     }
-    .p-token.active-tok {
-      z-index: 16;
-      box-shadow: 0 0 0 4px rgba(250, 204, 21, 0.85), 0 6px 14px rgba(0, 0, 0, 0.9);
+    .board-token.active-tok {
+      z-index: 20;
+      border-color: #fde047;
+      box-shadow: 0 0 0 3px #0f172a, 0 0 14px 3px #fde047;
+      transform: translate(-50%, -50%) scale(1.18);
     }
-    .p-token.hopping { transform: translate(-50%, -82%) scale(1.18); }
+    .board-token.hopping { transform: translate(-50%, -86%) scale(1.25); }
 
-    /* ==================== 4. PANEL KANAN (KAWALAN, PEMAIN, LOG, CHAT) ==================== */
+    /* ==================== 4. PANEL KANAN ==================== */
     .sidebar {
       background: var(--panel);
       border-left: 1px solid var(--border);
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 9px;
       padding: 10px;
       overflow-y: auto;
       height: 100%;
     }
-    .panel-box {
+    .card {
       background: var(--panel-2);
       border: 1px solid var(--border);
-      border-radius: 13px;
-      padding: 10px;
+      border-radius: 14px;
+      padding: 11px;
     }
-    .panel-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
-      margin-bottom: 8px;
+    .card-title {
       font-size: 0.72rem;
-      font-weight: 800;
       text-transform: uppercase;
-      letter-spacing: 0.7px;
+      letter-spacing: 0.75px;
       color: var(--muted);
+      font-weight: 800;
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
     }
 
     .audio-row {
@@ -637,28 +676,28 @@
       align-items: center;
       gap: 6px;
       flex-wrap: wrap;
-      margin-top: 6px;
+      margin-top: 7px;
     }
-    .audio-row input[type="range"] { flex: 1; min-width: 70px; accent-color: var(--gold); }
+    .audio-row input[type="range"] { flex: 1; min-width: 72px; accent-color: var(--gold); }
 
     .action-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
     .action-grid .full { grid-column: 1 / -1; }
 
-    .player-list { display: flex; flex-direction: column; gap: 6px; }
-    .player-row {
+    .players-list { display: flex; flex-direction: column; gap: 6px; }
+    .p-box {
       display: flex;
       align-items: center;
       gap: 9px;
-      background: #0b111e;
-      border: 1.5px solid var(--border);
+      background: var(--bg);
+      border: 2px solid var(--border);
       border-radius: 11px;
       padding: 8px 9px;
       cursor: pointer;
       transition: 0.14s;
     }
-    .player-row:hover { border-color: #64748b; }
-    .player-row.active { border-color: var(--gold); box-shadow: 0 0 12px rgba(250, 204, 21, 0.2); }
-    .player-row.bankrupt { opacity: 0.4; filter: grayscale(0.8); }
+    .p-box:hover { border-color: #64748b; }
+    .p-box.active { border-color: #fde047; box-shadow: 0 0 12px rgba(253, 224, 71, 0.22); }
+    .p-box.bankrupt { opacity: 0.4; filter: grayscale(0.8); }
 
     .p-badge {
       width: 30px;
@@ -670,99 +709,99 @@
       font-size: 0.72rem;
       font-weight: 900;
       color: #fff;
-      border: 2px solid rgba(255, 255, 255, 0.7);
+      border: 2px solid rgba(255, 255, 255, 0.78);
       flex-shrink: 0;
     }
     .p-meta { flex: 1; min-width: 0; }
     .p-top { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; font-size: 0.8rem; font-weight: 800; }
-    .tag {
-      font-size: 0.62rem;
-      font-weight: 800;
+    .badge {
+      display: inline-block;
       padding: 1px 5px;
       border-radius: 5px;
+      font-size: 0.62rem;
+      font-weight: 800;
       border: 1px solid transparent;
     }
-    .tag-rnd { background: rgba(56, 189, 248, 0.16); color: #7dd3fc; border-color: rgba(56, 189, 248, 0.4); }
-    .tag-turn { background: rgba(250, 204, 21, 0.2); color: #fde047; border-color: rgba(250, 204, 21, 0.5); }
-    .tag-jail { background: rgba(239, 68, 68, 0.2); color: #fca5a5; border-color: rgba(239, 68, 68, 0.5); }
-    .tag-evt { background: rgba(168, 85, 247, 0.22); color: #e9d5ff; border-color: rgba(192, 132, 252, 0.5); }
-    .tag-inv { background: rgba(250, 204, 21, 0.14); color: #fef08a; border-color: rgba(250, 204, 21, 0.4); }
-    .tag-loan { background: rgba(249, 115, 22, 0.2); color: #fdba74; border-color: rgba(249, 115, 22, 0.5); }
-    .tag-skip { background: rgba(239, 68, 68, 0.18); color: #fecaca; border-color: rgba(239, 68, 68, 0.45); }
+    .badge-lap { background: rgba(56, 189, 248, 0.18); color: #7dd3fc; border-color: rgba(56, 189, 248, 0.4); }
+    .badge-turn { background: rgba(250, 204, 21, 0.2); color: #fde047; border-color: rgba(250, 204, 21, 0.5); }
+    .badge-jail { background: rgba(239, 68, 68, 0.2); color: #fca5a5; border-color: rgba(239, 68, 68, 0.5); }
+    .badge-me { background: rgba(99, 102, 241, 0.25); color: #c7d2fe; border-color: rgba(99, 102, 241, 0.5); }
+    .badge-evt { background: rgba(168, 85, 247, 0.24); color: #e9d5ff; border-color: rgba(192, 132, 252, 0.55); }
+    .badge-inv { background: rgba(250, 204, 21, 0.14); color: #fef08a; border-color: rgba(250, 204, 21, 0.4); }
+    .badge-loan { background: rgba(249, 115, 22, 0.2); color: #fdba74; border-color: rgba(249, 115, 22, 0.5); }
 
     .p-money { display: flex; justify-content: space-between; align-items: baseline; gap: 6px; margin-top: 2px; }
-    .p-cash { font-family: 'Chakra Petch', sans-serif; font-size: 0.92rem; font-weight: 700; color: #4ade80; }
+    .p-cash { font-family: 'Chakra Petch', sans-serif; font-size: 0.94rem; font-weight: 700; color: #4ade80; }
     .p-worth { font-size: 0.68rem; color: var(--muted); }
-    .p-loc { font-size: 0.68rem; color: #94a3b8; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .p-loc { font-size: 0.69rem; color: #94a3b8; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
     .log-box {
-      max-height: 180px;
+      max-height: 185px;
       overflow-y: auto;
       display: flex;
       flex-direction: column;
       gap: 4px;
       font-size: 0.74rem;
     }
-    .log-line {
-      background: #0a101c;
-      border-left: 3px solid #334155;
+    .log-item {
+      background: var(--bg);
+      border-left: 3px solid var(--border);
       padding: 5px 8px;
       border-radius: 5px;
       line-height: 1.35;
       color: #cbd5e1;
     }
-    .log-line.good { border-left-color: var(--green); }
-    .log-line.bad { border-left-color: var(--red); }
-    .log-line.warn { border-left-color: var(--gold); }
-    .log-line.info { border-left-color: var(--blue); }
+    .log-item.good { border-left-color: var(--green); }
+    .log-item.bad { border-left-color: var(--red); }
+    .log-item.warn { border-left-color: var(--amber); }
+    .log-item.info { border-left-color: var(--blue); }
 
-    .chat-box { max-height: 110px; overflow-y: auto; display: flex; flex-direction: column; gap: 4px; margin-bottom: 6px; font-size: 0.74rem; }
-    .chat-row { background: #0a101c; padding: 4px 7px; border-radius: 6px; }
+    .chat-box { max-height: 105px; overflow-y: auto; display: flex; flex-direction: column; gap: 4px; margin-bottom: 6px; font-size: 0.74rem; }
+    .chat-row { background: var(--bg); padding: 4px 7px; border-radius: 6px; }
     .chat-form { display: flex; gap: 6px; }
     .chat-form input {
       flex: 1;
       padding: 7px 9px;
       border-radius: 8px;
       border: 1px solid var(--border);
-      background: #090e18;
+      background: var(--bg);
       color: #fff;
       font-size: 0.78rem;
       outline: none;
     }
 
-    /* ==================== 5. MODAL INTERAKTIF ==================== */
+    /* ==================== 5. MODAL KLASIK SAIDINA & EXTREME ==================== */
     .modal-bg {
       position: fixed;
       inset: 0;
-      background: rgba(3, 6, 12, 0.78);
-      backdrop-filter: blur(4px);
-      z-index: 60;
+      background: rgba(0, 0, 0, 0.78);
+      backdrop-filter: blur(3px);
+      z-index: 100;
       display: flex;
       align-items: center;
       justify-content: center;
       padding: 14px;
     }
-    .modal-box {
+    .modal {
       width: 100%;
-      max-width: 470px;
+      max-width: 465px;
       max-height: 90vh;
       overflow-y: auto;
       background: var(--panel);
       border: 1px solid var(--border);
-      border-radius: 18px;
-      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.82);
-      overflow-x: hidden;
+      border-radius: 17px;
+      box-shadow: 0 26px 64px rgba(0, 0, 0, 0.82);
     }
     .modal-banner {
-      padding: 14px 16px;
+      padding: 13px 16px;
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 11px;
       border-bottom: 1px solid rgba(255, 255, 255, 0.12);
     }
-    .modal-banner .m-ico { font-size: 1.75rem; }
+    .modal-banner .m-ico { font-size: 1.65rem; }
     .modal-banner h3 { font-size: 1rem; font-weight: 900; color: #fff; }
-    .modal-banner small { font-size: 0.74rem; color: rgba(255, 255, 255, 0.82); display: block; margin-top: 1px; }
+    .modal-banner small { font-size: 0.73rem; color: rgba(255, 255, 255, 0.84); display: block; margin-top: 1px; }
     .modal-body { padding: 14px 16px; display: flex; flex-direction: column; gap: 9px; }
     .modal-foot {
       padding: 12px 16px;
@@ -773,6 +812,71 @@
     }
     .modal-foot .btn { flex: 1; min-width: 120px; }
 
+    /* Surat Hakmilik Klasik (Deed Card) */
+    .deed-card {
+      background: #f8fafc;
+      color: #0f172a;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 2px solid #cbd5e1;
+    }
+    .deed-banner { padding: 12px; text-align: center; font-weight: 900; font-size: 1rem; letter-spacing: 0.5px; color: #fff; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.65); }
+    .deed-banner small { display: block; font-size: 0.74rem; font-weight: 700; opacity: 0.94; margin-top: 2px; }
+    .deed-body { padding: 11px 14px; font-size: 0.82rem; }
+    .deed-row { display: flex; justify-content: space-between; padding: 4px 0; border-bottom: 1px dashed #cbd5e1; }
+    .deed-foot { background: #dc2626; color: #fff; padding: 8px 14px; font-size: 0.78rem; display: flex; justify-content: space-between; font-weight: 800; }
+
+    /* Kad Keputusan Klasik & Kad Risiko Extreme */
+    .dec-card {
+      background: #f8fafc;
+      color: #0f172a;
+      border-radius: 12px;
+      padding: 18px;
+      text-align: center;
+      border: 3px solid #1e293b;
+    }
+    .dec-head { background: #0f172a; color: #fde047; padding: 6px; font-weight: 900; letter-spacing: 1.5px; border-radius: 6px; margin-bottom: 12px; font-size: 0.8rem; }
+    .dec-ms { font-size: 1.02rem; font-weight: 800; line-height: 1.4; }
+
+    .extreme-card {
+      padding: 16px 14px;
+      border-radius: 12px;
+      background: linear-gradient(155deg, #4c1d95 0%, #1e1b4b 55%, #090d16 100%);
+      border: 2px solid #c084fc;
+      text-align: center;
+    }
+    .extreme-card .ec-code { font-family: 'Chakra Petch', sans-serif; font-size: 0.72rem; font-weight: 700; color: #fde047; letter-spacing: 1.4px; }
+    .extreme-card .ec-title { font-size: 1.06rem; font-weight: 900; color: #fff; margin: 6px 0; }
+    .extreme-card .ec-desc { font-size: 0.82rem; color: #e2e8f0; line-height: 1.45; }
+
+    /* Bil Sewa Klasik */
+    .rent-box {
+      background: var(--bg);
+      border: 2px solid var(--red);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    .rent-amount {
+      font-family: 'Chakra Petch', sans-serif;
+      font-size: 2.1rem;
+      font-weight: 700;
+      color: #f87171;
+      text-align: center;
+      padding: 12px 0 4px;
+    }
+    .rent-reason { text-align: center; font-size: 0.78rem; color: #cbd5e1; padding: 0 10px 10px; font-weight: 700; }
+    .rent-parties {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 12px;
+      background: var(--panel-2);
+      border-top: 1px solid var(--border);
+      text-align: center;
+      font-size: 0.82rem;
+    }
+
     .stat-row {
       display: flex;
       justify-content: space-between;
@@ -780,41 +884,26 @@
       gap: 8px;
       padding: 7px 10px;
       border-radius: 9px;
-      background: #0a101c;
+      background: var(--bg);
       border: 1px solid var(--border);
       font-size: 0.8rem;
     }
     .desc-box {
       padding: 10px 12px;
       border-radius: 10px;
-      background: rgba(15, 23, 42, 0.85);
+      background: rgba(15, 23, 42, 0.88);
       border: 1px solid var(--border);
       font-size: 0.79rem;
       line-height: 1.45;
       color: #e2e8f0;
     }
-    .card-box {
-      padding: 15px 14px;
-      border-radius: 12px;
-      background: linear-gradient(150deg, #172554, #090e1a);
-      border: 2px solid #60a5fa;
-      text-align: center;
-    }
-    .card-box.extreme {
-      background: linear-gradient(150deg, #4c1d95, #1e1b4b, #090d16);
-      border-color: #c084fc;
-    }
-    .card-box .cb-code { font-family: 'Chakra Petch', sans-serif; font-size: 0.72rem; font-weight: 700; color: #fde047; letter-spacing: 1.4px; }
-    .card-box .cb-title { font-size: 1.05rem; font-weight: 900; color: #fff; margin: 6px 0; }
-    .card-box .cb-desc { font-size: 0.81rem; color: #e2e8f0; line-height: 1.45; }
-
     .choice-list { display: flex; flex-direction: column; gap: 6px; max-height: 36vh; overflow-y: auto; }
     .choice-btn {
       width: 100%;
       padding: 9px 11px;
       border-radius: 10px;
       border: 1px solid var(--border);
-      background: #0a101c;
+      background: var(--bg);
       color: #f8fafc;
       font-family: inherit;
       font-size: 0.79rem;
@@ -827,35 +916,35 @@
       text-align: left;
     }
     .choice-btn:hover:not(:disabled) { border-color: var(--gold); background: rgba(250, 204, 21, 0.12); }
-    .choice-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+    .choice-btn:disabled { opacity: 0.38; cursor: not-allowed; }
 
     .qty-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
     .qty-btn {
-      padding: 8px 4px;
+      padding: 10px 4px;
       border-radius: 9px;
-      border: 1px solid var(--border);
-      background: #0a101c;
+      border: 2px solid var(--border);
+      background: var(--bg);
       color: #fff;
       font-family: inherit;
       font-weight: 800;
-      font-size: 0.78rem;
+      font-size: 0.8rem;
       cursor: pointer;
     }
-    .qty-btn.selected { border-color: var(--gold); background: rgba(250, 204, 21, 0.2); color: #fde047; }
-    .qty-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+    .qty-btn.selected { border-color: var(--green); background: rgba(34, 197, 94, 0.2); color: #86efac; }
+    .qty-btn:disabled { opacity: 0.32; cursor: not-allowed; }
 
     .summary-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
     .summary-cell {
-      background: #0a101c;
+      background: var(--bg);
       border: 1px solid var(--border);
       border-radius: 10px;
       padding: 8px 10px;
     }
     .summary-cell small { display: block; font-size: 0.68rem; color: var(--muted); }
-    .summary-cell strong { font-family: 'Chakra Petch', sans-serif; font-size: 0.96rem; color: #fde047; }
+    .summary-cell strong { font-family: 'Chakra Petch', sans-serif; font-size: 0.98rem; color: #fde047; }
 
-    .asset-card {
-      background: #0a101c;
+    .asset-item {
+      background: var(--bg);
       border: 1px solid var(--border);
       border-radius: 10px;
       padding: 9px 10px;
@@ -865,11 +954,11 @@
     }
     .asset-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 0.8rem; }
     .swatch { width: 12px; height: 12px; border-radius: 3px; display: inline-block; flex-shrink: 0; }
-    .asset-acts { display: flex; flex-wrap: wrap; gap: 5px; }
+    .asset-btns { display: flex; flex-wrap: wrap; gap: 5px; }
 
     .barter-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
     .barter-col {
-      background: #0a101c;
+      background: var(--bg);
       border: 1px solid var(--border);
       border-radius: 10px;
       padding: 8px;
@@ -877,24 +966,24 @@
       flex-direction: column;
       gap: 6px;
     }
-    .barter-chk { display: flex; align-items: center; gap: 6px; font-size: 0.75rem; cursor: pointer; }
+    .check-row { display: flex; align-items: center; gap: 6px; font-size: 0.76rem; cursor: pointer; }
   </style>
 </head>
 <body>
 
-  <!-- ==================== SKRIN 1: LOBBY (ONLINE & SOLO) ==================== -->
+  <!-- ==================== SKRIN 1: LOBBY (UJI SENDIRI & ONLINE MQTT) ==================== -->
   <div id="lobbyScreen" class="lobby-screen">
     <div class="lobby-card">
       <div class="brand-head">
         <h1>SAIDINA EXTREME</h1>
-        <div class="sub">20×20 • 80 PETAK • ONLINE &amp; SOLO v2.0</div>
-        <p>Modal RM20,000 • Had Tunai RM50,000 • 2× Dadu D12 • 2–8 Pemain</p>
+        <div class="sub">20×20 • 80 PETAK • ONLINE &amp; SOLO v2.1</div>
+        <p>Modal RM20,000 • Had Tunai RM50,000 • 2× Dadu D12 • Stok 60/24</p>
       </div>
 
-      <div id="moduleErrorBanner" class="banner danger hidden"></div>
+      <!-- Pengesahan Status 6 Fail Modul .js -->
+      <div id="moduleStatusBanner" class="banner info">Menyemak sambungan 6 fail modul .js...</div>
       <div id="lobbyAlert" class="banner hidden"></div>
 
-      <!-- Borang Pilihan Mod -->
       <div id="lobbyForms">
         <div class="tabs">
           <button id="tabSolo" class="tab-btn active" onclick="switchLobbyTab('solo')">🎮 Uji Sendiri</button>
@@ -905,7 +994,7 @@
         <!-- TAB 1: UJI SENDIRI (2-8 PEMAIN) -->
         <div id="formSolo">
           <div class="field">
-            <label>Bilangan Pemain (1 Skrin — Pass &amp; Play)</label>
+            <label>Bilangan Pemain (Pass &amp; Play 1 Skrin)</label>
             <select id="soloCount" onchange="renderSoloNameInputs()">
               <option value="2">2 Pemain</option>
               <option value="3">3 Pemain</option>
@@ -917,7 +1006,7 @@
             </select>
           </div>
           <div id="soloNamesWrap" class="solo-list"></div>
-          <button class="btn btn-gold" onclick="startSoloMatch()">🚀 Mulakan Permainan Uji Sendiri</button>
+          <button id="btnStartSolo" class="btn btn-gold" onclick="startSoloMatch()">🚀 Mulakan Permainan Uji Sendiri</button>
         </div>
 
         <!-- TAB 2: CIPTA LOBBY ONLINE -->
@@ -951,7 +1040,7 @@
               </select>
             </div>
           </div>
-          <button id="btnCreateRoom" class="btn btn-green" onclick="createOnlineRoom()">🌐 Cipta Lobby Online</button>
+          <button class="btn btn-green" onclick="createOnlineRoom()">🌐 Cipta Lobby Online</button>
         </div>
 
         <!-- TAB 3: MASUK LOBBY ONLINE -->
@@ -980,14 +1069,14 @@
               </select>
             </div>
           </div>
-          <button id="btnJoinRoom" class="btn" onclick="joinOnlineRoom()">🔑 Masuk Lobby Online</button>
+          <button class="btn" onclick="joinOnlineRoom()">🔑 Masuk Lobby Online</button>
         </div>
       </div>
 
-      <!-- Bilik Menunggu Online (Host & Guest) -->
+      <!-- Bilik Menunggu Online -->
       <div id="waitingPanel" class="hidden">
         <div class="room-panel">
-          <div style="font-size:0.72rem; color:var(--muted); font-weight:800;">KOD BILIK ONLINE • <span id="wrBroker">-</span></div>
+          <div style="font-size:0.71rem; color:var(--muted); font-weight:800;">KOD BILIK ONLINE • <span id="wrBroker">-</span></div>
           <div id="wrCode" class="room-code-big">-----</div>
           <input id="wrLink" type="text" readonly style="width:100%; padding:7px 9px; border-radius:8px; border:1px solid var(--border); background:#0f172a; color:#94a3b8; font-size:0.74rem; margin-bottom:8px;" />
           <div class="grid-2">
@@ -996,7 +1085,7 @@
           </div>
         </div>
 
-        <div class="panel-head">
+        <div class="card-title">
           <span>Senarai Pemain Lobby</span>
           <span id="wrCount">1/8</span>
         </div>
@@ -1015,7 +1104,7 @@
 
   <!-- ==================== SKRIN 2: PAPAN 20x20 & KAWALAN ==================== -->
   <div id="gameScreen" class="app-shell hidden">
-    <!-- KIRI: VIEWPORT PAPAN 20x20 -->
+    <!-- KIRI: VIEWPORT KAMERA PAPAN 20x20 -->
     <div id="viewport" class="viewport">
       <div class="cam-controls">
         <button class="cam-btn" onclick="zoomBy(1.18)" title="Zoom In">➕</button>
@@ -1035,11 +1124,12 @@
       <div id="cameraStage" class="camera-stage">
         <div id="boardGrid" class="board-grid">
           <div class="board-center">
-            <div class="center-hero">
-              <h1>SAIDINA EXTREME</h1>
-              <div class="sub">EDISI LENGKAP 20×20 • v2.0</div>
+            <div>
+              <div class="center-logo">
+                <h1>SAIDINA EXTREME</h1>
+                <div class="sub-pill">EDISI LENGKAP 20×20 • 80 PETAK</div>
+              </div>
               <div class="center-badges">
-                <span class="c-badge">80 PETAK</span>
                 <span class="c-badge">2× DADU D12</span>
                 <span class="c-badge">MODAL RM20K</span>
                 <span class="c-badge">HAD TUNAI RM50K</span>
@@ -1047,7 +1137,7 @@
               </div>
             </div>
 
-            <div class="center-mid">
+            <div class="center-middle-stack">
               <div id="petiVault" class="peti-vault">
                 <div class="peti-ico">💰</div>
                 <div>
@@ -1066,14 +1156,21 @@
                 </div>
               </div>
 
-              <div class="stock-bar">
+              <div class="bank-stock">
                 <div id="stockHouses" class="stock-pill">🏠 Stok Rumah: 60 / 60</div>
                 <div id="stockHotels" class="stock-pill">🏨 Stok Hotel: 24 / 24</div>
               </div>
             </div>
 
-            <div style="font-size:14px; color:#94a3b8; font-weight:700; text-align:center;">
-              🏙️ 40 Tanah (14 Set) • ✈️ 4 Hab • 🌳 4 Ladang • ⚡ 4 Utiliti • ❓ 30 Keputusan (2×) • ⚡ 20 Risiko Extreme + FIFO • 🧾 Cukai • 🚄 6 Tapak Khas
+            <div class="center-legend">
+              <span class="legend-chip">🏙️ 40 Tanah (14 Set)</span>
+              <span class="legend-chip">✈️ 4 Hab</span>
+              <span class="legend-chip">🌳 4 Ladang</span>
+              <span class="legend-chip">⚡ 4 Utiliti</span>
+              <span class="legend-chip">❓ 30 Keputusan (2×)</span>
+              <span class="legend-chip">⚡ 20 Risiko + FIFO</span>
+              <span class="legend-chip">🧾 Cukai &amp; Perangkap</span>
+              <span class="legend-chip">🚄 6 Tapak Khas</span>
             </div>
           </div>
         </div>
@@ -1083,11 +1180,10 @@
 
     <!-- KANAN: SIDEBAR KAWALAN -->
     <aside class="sidebar">
-      <!-- Bar Atas + Kawalan Audio -->
-      <div class="panel-box">
+      <div class="card">
         <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
           <div style="min-width:0;">
-            <div id="modeTitle" style="font-weight:900; font-size:0.86rem; color:#fde047;">SAIDINA EXTREME v2.0</div>
+            <div id="modeTitle" style="font-weight:900; font-size:0.86rem; color:#fde047;">SAIDINA EXTREME v2.1</div>
             <div id="modeSub" style="font-size:0.7rem; color:var(--muted);">Mod Uji Sendiri</div>
           </div>
           <button class="btn btn-sec btn-sm" onclick="promptLeaveGame()">🚪 Keluar</button>
@@ -1100,30 +1196,26 @@
         </div>
       </div>
 
-      <!-- Notifikasi Semasa -->
       <div id="gameBanner" class="banner info hidden"></div>
 
-      <!-- Tindakan Giliran -->
-      <div class="panel-box">
-        <div class="panel-head">
+      <div class="card">
+        <div class="card-title">
           <span>Tindakan Giliran</span>
           <span id="phasePill" style="color:var(--blue);">-</span>
         </div>
         <div id="actionPanel" class="action-grid"></div>
       </div>
 
-      <!-- Senarai Pemain -->
-      <div class="panel-box">
-        <div class="panel-head">
+      <div class="card">
+        <div class="card-title">
           <span>Status Pemain (Klik = Bancian)</span>
           <span id="playerCountLabel">0 Aktif</span>
         </div>
-        <div id="playersList" class="player-list"></div>
+        <div id="playersList" class="players-list"></div>
       </div>
 
-      <!-- Sembang Ringkas Online (Hanya muncul dalam mod Online) -->
-      <div id="chatPanel" class="panel-box hidden">
-        <div class="panel-head"><span>💬 Sembang Lobby</span></div>
+      <div id="chatPanel" class="card hidden">
+        <div class="card-title"><span>💬 Sembang Lobby</span></div>
         <div id="chatBox" class="chat-box"></div>
         <form class="chat-form" onsubmit="submitChatMsg(event)">
           <input id="chatInput" type="text" placeholder="Tulis mesej..." maxlength="120" />
@@ -1131,9 +1223,8 @@
         </form>
       </div>
 
-      <!-- Log Aktiviti -->
-      <div class="panel-box" style="flex:1; min-height:140px; display:flex; flex-direction:column;">
-        <div class="panel-head"><span>📜 Log Aktiviti</span></div>
+      <div class="card" style="flex:1; min-height:140px; display:flex; flex-direction:column;">
+        <div class="card-title"><span>📜 Log Aktiviti</span></div>
         <div id="logBox" class="log-box" style="flex:1;"></div>
       </div>
     </aside>
@@ -1141,7 +1232,7 @@
 
   <!-- ==================== MODAL INTERAKTIF SERBAGUNA ==================== -->
   <div id="modalBg" class="modal-bg hidden" onclick="handleModalBgClick(event)">
-    <div id="modalBox" class="modal-box"></div>
+    <div id="modalBox" class="modal"></div>
   </div>
 
 <script>
@@ -1149,7 +1240,7 @@
   'use strict';
 
   // =========================================================================
-  // 1. SEMAKAN KESEMUA 6 MODUL & PEMBINAAN PAPAN 80 PETAK
+  // 1. PENGESAHAN 6 MODUL .JS & PEMBINAAN PAPAN 80 PETAK
   // =========================================================================
   const K1 = window.SaidinaKat1;
   const K2 = window.SaidinaKat2;
@@ -1160,6 +1251,7 @@
   const NET = window.SaidinaOnline;
 
   function verifyAllModulesLoaded() {
+    const statusEl = document.getElementById('moduleStatusBanner');
     const missing = [];
     if (!K1) missing.push('kat1_tanah_gaji.js');
     if (!K2) missing.push('kat2_pengangkutan_utiliti.js');
@@ -1167,16 +1259,21 @@
     if (!K4) missing.push('kat4_cukai_perangkap.js');
     if (!K5) missing.push('kat5_tapak_khas.js');
     if (!AUD || !NET) missing.push('audio_online.js');
+
     if (missing.length > 0) {
-      const el = document.getElementById('moduleErrorBanner');
-      el.classList.remove('hidden');
-      el.innerHTML = `⚠️ <strong>Fail modul tidak dijumpai:</strong> ${missing.join(', ')}. Pastikan kesemua 7 fail berada dalam folder yang sama di GitHub Pages anda.`;
+      statusEl.className = 'banner danger';
+      statusEl.innerHTML = `⚠️ <strong>Fail modul tidak dijumpai (${6 - missing.length}/6):</strong> ${missing.join(', ')}. Pastikan nama fail tepat & berada dalam folder sama di GitHub Pages.`;
+      const btnSolo = document.getElementById('btnStartSolo');
+      if (btnSolo) btnSolo.disabled = true;
       return false;
     }
+
+    statusEl.className = 'banner ok';
+    statusEl.innerHTML = '✅ <strong>6/6 Modul Berjaya Disambungkan!</strong> (Kat. 1–5 + Audio Retro 80% &amp; Online MQTT sedia)';
     return true;
   }
 
-  /** Bina metadata penuh 80 petak terus daripada Modul Kat. 1 hingga Kat. 5 (Tiada duplikasi!). */
+  /** Bina metadata penuh 80 petak secara terus daripada Modul Kat. 1–5. */
   function buildMasterBoardMetadata() {
     const tiles = new Array(80);
     for (let i = 0; i < 80; i++) {
@@ -1191,18 +1288,24 @@
         const k4 = K4.getKat4Tile(60);
         tiles[i] = { idx: 60, type: 'gojail', name: k4.name, sub: 'Ke #20', icon: k4.icon, cornerClass: 'tile-gojail', desc: k4.desc };
       } else if (K1.isLandTile(i)) {
-        const l = K1.getLandByIdx(i);
-        tiles[i] = { ...l, type: 'land' };
+        tiles[i] = { ...K1.getLandByIdx(i), type: 'land' };
       } else if (K2.isKat2Tile(i)) {
-        const a = K2.getAssetByIdx(i);
-        tiles[i] = { ...a };
+        tiles[i] = { ...K2.getAssetByIdx(i) };
       } else if (K3.getCardTileType(i) === 'decision') {
         tiles[i] = { idx: i, type: 'decision', name: 'KEPUTUSAN', sub: '30 Kad 2×', icon: '❓', group: 'Dek 1: Kad Keputusan', desc: 'Cabut 1 daripada 30 Kad Keputusan (nilai 2×). Aktif bermula Pusingan 2.' };
       } else if (K3.getCardTileType(i) === 'extreme') {
         tiles[i] = { idx: i, type: 'extreme', name: 'RISIKO EXTREME', sub: '20 Kad ⚡', icon: '⚡', group: 'Dek 2: Risiko Extreme', desc: 'Cabut 1 daripada 20 Kad Risiko Extreme (Sabotaj, Kuasa Simpanan, Bencana & Acara Global FIFO).' };
       } else if (K4.getKat4Tile(i)) {
         const k4 = K4.getKat4Tile(i);
-        tiles[i] = { idx: i, type: k4.type, name: k4.name, sub: k4.fixedAmount ? `RM${fmt(k4.fixedAmount)}` : (i === 36 ? 'RM800 / Skip' : (i === 54 ? '250/1K' : '5% Tunai')), icon: k4.icon, group: 'Cukai & Perangkap (→ Peti)', desc: k4.desc };
+        tiles[i] = {
+          idx: i,
+          type: k4.type,
+          name: k4.name,
+          sub: k4.fixedAmount ? `RM${fmt(k4.fixedAmount)}` : (i === 36 ? 'RM800 / Skip' : (i === 54 ? '250 / 1K' : '5% Tunai')),
+          icon: k4.icon,
+          group: 'Cukai & Perangkap (→ Peti)',
+          desc: k4.desc
+        };
       } else if (K5.isSpecialTile(i)) {
         const s = K5.getSpecialTile(i);
         tiles[i] = { idx: i, type: 'special', name: s.name, sub: s.ticketPrice ? `RM${s.ticketPrice}` : 'Khas', icon: s.icon, group: 'Tapak Khas Interaktif', desc: s.desc };
@@ -1214,7 +1317,7 @@
   }
 
   let TILES = [];
-  let G = null;               // Authoritative Game State
+  let G = null;
   let tileElements = [];
   let tokenElements = [];
   let lastHighlightedTile = null;
@@ -1227,11 +1330,16 @@
   let barterTargetId = null;
   let lastAutoPromptKey = '';
 
-  // Pemboleh ubah Kamera Pan & Zoom
-  const cam = { x: 0, y: 0, scale: 0.45, dragging: false, startX: 0, startY: 0, origX: 0, origY: 0 };
+  const BOARD_PX = 1640;
+  const cam = {
+    x: 0, y: 0, scale: 0.45,
+    dragging: false, moved: false,
+    startX: 0, startY: 0, origX: 0, origY: 0,
+    pointers: new Map(), pinchStartDist: 0, pinchStartScale: 0.45
+  };
 
   // =========================================================================
-  // 2. FUNGSI PEMBANTU AM
+  // 2. PEMBANTU AM
   // =========================================================================
   function fmt(n) { return Math.round(Number(n) || 0).toLocaleString('en-MY'); }
   function esc(s) { return String(s || '').replace(/[&<>"']/g, (m) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m])); }
@@ -1251,7 +1359,7 @@
   function addLog(msg, cls = 'info') {
     if (!G) return;
     G.logs.unshift({ msg, cls, ts: Date.now() });
-    if (G.logs.length > 60) G.logs.pop();
+    if (G.logs.length > 65) G.logs.pop();
   }
 
   function showLobbyAlert(msg, type = 'info') {
@@ -1279,21 +1387,19 @@
     toastTimer = setTimeout(() => box.classList.add('hidden'), 4800);
   }
 
-  /** Kira pecahan & Jumlah Nilai Kekayaan (Tunai + Kat.1 + Kat.2 - Pinjaman Kat.5). */
   function getNetWorthBreakdown(state, playerId) {
     const p = state.players[playerId];
-    if (!p) return { cash: 0, landVal: 0, bldgVal: 0, kat2Val: 0, loanDeduct: 0, count: 0, total: 0 };
+    if (!p) return { cash: 0, landVal: 0, bldgVal: 0, loanDeduct: 0, count: 0, total: 0 };
     const k1 = K1.calculateLandNetWorth(state, playerId);
     const k2 = K2.calculateAssetNetWorth(state, playerId);
     const loanDeduct = K5.getLoanDeductionForNetWorth(p);
-    const total = p.cash + k1.subtotal + k2.totalValue - loanDeduct;
     return {
       cash: p.cash,
       landVal: k1.landValue + k2.totalValue,
       bldgVal: k1.buildingValue,
       loanDeduct,
       count: k1.landCount + k2.count,
-      total
+      total: p.cash + k1.subtotal + k2.totalValue - loanDeduct
     };
   }
 
@@ -1322,7 +1428,7 @@
         <span class="dot" style="background:${c.hex};"></span>
         <input id="soloP_${i}" type="text" value="Pemain ${i + 1}" maxlength="16"
           style="flex:1; padding:7px 10px; border-radius:9px; border:1px solid var(--border); background:#090e18; color:#fff; font-size:0.84rem;" />
-        <span style="font-size:0.72rem; color:var(--muted); width:68px;">${c.name}</span>
+        <span style="font-size:0.72rem; color:var(--muted); width:72px;">${c.name}</span>
       `;
       wrap.appendChild(row);
     }
@@ -1371,7 +1477,7 @@
       winnerId: null,
       lastBanner: { msg: '🛡️ Pusingan 1: Semua pemain bermula dengan RM20,000 (bebas beli, sewa, kad & cukai hingga melepasi #0 MULA).', type: 'ok' },
       lastToast: null,
-      logs: [{ msg: '🚀 SAIDINA EXTREME 20×20 (v2.0) dimulakan! Modal RM20,000 • Had Tunai RM50,000 • 60 Rumah / 24 Hotel.', cls: 'good' }]
+      logs: [{ msg: '🚀 SAIDINA EXTREME 20×20 (v2.1) dimulakan! Modal RM20,000 • Had Tunai RM50,000 • Stok 60 Rumah / 24 Hotel.', cls: 'good' }]
     };
   }
 
@@ -1390,7 +1496,6 @@
     enterGameScreen();
   };
 
-  // --- ONLINE LOBBY HANDLERS ---
   window.createOnlineRoom = function () {
     AUD.unlock({ autoStartBgm: true });
     const hostName = document.getElementById('hostName').value.trim() || 'Host';
@@ -1422,14 +1527,14 @@
   };
 
   window.copyInviteLink = function () {
-    const val = document.getElementById('wrLink').value;
-    if (navigator.clipboard && window.isSecureContext) {
-      navigator.clipboard.writeText(val).then(() => showLobbyAlert('📋 Pautan jemputan disalin!', 'ok'));
-    } else {
-      const inp = document.getElementById('wrLink');
-      inp.select();
+    const inp = document.getElementById('wrLink');
+    inp.select();
+    inp.setSelectionRange(0, 99999);
+    try {
       document.execCommand('copy');
       showLobbyAlert('📋 Pautan jemputan disalin!', 'ok');
+    } catch (_) {
+      showLobbyAlert('Sila salin pautan daripada kotak di atas secara manual.', 'warn');
     }
   };
 
@@ -1462,14 +1567,13 @@
       onRoster(roster) {
         const sess = NET.getSession();
         document.getElementById('wrCount').textContent = `${roster.length}/${sess.maxPlayers}`;
-        const wrap = document.getElementById('wrRoster');
-        wrap.innerHTML = roster.map((r) => `
+        document.getElementById('wrRoster').innerHTML = roster.map((r) => `
           <div class="roster-row">
             <div style="display:flex; align-items:center; gap:8px;">
               <span class="dot" style="background:${r.color};"></span>
               <strong>${esc(r.name)}</strong>
-              ${r.isHost ? '<span class="tag tag-turn">HOST</span>' : ''}
-              ${r.clientId === sess.clientId ? '<span class="tag tag-rnd">ANDA</span>' : ''}
+              ${r.isHost ? '<span class="badge badge-turn">HOST</span>' : ''}
+              ${r.clientId === sess.clientId ? '<span class="badge badge-me">ANDA</span>' : ''}
             </div>
             <div style="display:flex; align-items:center; gap:6px;">
               <span style="font-size:0.72rem; color:var(--muted);">${r.colorName}</span>
@@ -1481,9 +1585,7 @@
         btn.disabled = roster.length < 2;
         btn.textContent = roster.length < 2 ? 'Menunggu min. 2 pemain...' : `🎲 Mula Permainan (${roster.length} Pemain)`;
       },
-      onAuthResult(res) {
-        if (!res.ok) showLobbyAlert(`❌ ${res.message}`, 'danger');
-      },
+      onAuthResult(res) { if (!res.ok) showLobbyAlert(`❌ ${res.message}`, 'danger'); },
       onGameStart({ state }) {
         G = state;
         AUD.playSfx('turn');
@@ -1516,13 +1618,11 @@
   }
 
   window.kickOnlineGuest = function (cid) { NET.kickPlayer(cid); };
-
   window.submitChatMsg = function (e) {
     e.preventDefault();
     const inp = document.getElementById('chatInput');
-    const txt = inp.value.trim();
-    if (!txt) return;
-    NET.sendChat(txt);
+    if (!inp.value.trim()) return;
+    NET.sendChat(inp.value.trim());
     inp.value = '';
   };
 
@@ -1542,17 +1642,14 @@
       bannerBg: 'linear-gradient(135deg, #7f1d1d, #0f172a)',
       icon: '🚪',
       title: 'KELUAR PERMAINAN?',
-      sub: 'Sahkan jika anda mahu kembali ke skrin Lobby',
-      bodyHtml: `<div class="desc-box">Semua kemajuan pusingan semasa akan ditamatkan bagi peranti ini${NET.getSession().role === 'host' ? ' (dan menutup lobby online untuk semua tetamu)' : ''}.</div>`,
-      footerHtml: `
-        <button class="btn btn-red" onclick="exitToLobby()">Ya, Keluar</button>
-        <button class="btn btn-sec" onclick="closeModal()">Batal</button>
-      `
+      sub: 'Sahkan jika mahu kembali ke skrin Lobby',
+      bodyHtml: `<div class="desc-box">Kemajuan pusingan semasa akan ditamatkan bagi peranti ini${NET.getSession().role === 'host' ? ' (serta menutup lobby online untuk tetamu)' : ''}.</div>`,
+      footerHtml: `<button class="btn btn-red" onclick="exitToLobby()">Ya, Keluar</button><button class="btn btn-sec" onclick="closeModal()">Batal</button>`
     });
   };
 
   // =========================================================================
-  // 4. AUDIO CONTROLS (LALAI 80%)
+  // 4. KAWALAN AUDIO RETRO (LALAI 80%)
   // =========================================================================
   window.toggleAudioBgm = function () {
     const on = AUD.toggleBgm();
@@ -1569,7 +1666,7 @@
   };
 
   // =========================================================================
-  // 5. PEMBINAAN DOM PAPAN 20x20 & ENJIN KAMERA PAN/ZOOM
+  // 5. PEMBINAAN PAPAN 20x20 & ENJIN KAMERA (PAN, WHEEL, PINCH & AUTO-ZOOM)
   // =========================================================================
   function getGridCoords(idx) {
     if (idx === 0) return { row: 20, col: 20 };
@@ -1601,15 +1698,17 @@
       el.className = cls;
       el.style.gridRow = row;
       el.style.gridColumn = col;
-      el.onclick = () => openTileDeedModal(t.idx);
+      el.onclick = () => {
+        if (!cam.moved) openTileDeedModal(t.idx);
+      };
 
       if (t.type === 'land') {
         el.innerHTML = `
           <span class="t-idx">#${t.idx}</span>
-          <div id="bar_${t.idx}" class="t-bar" style="background:${t.color};"></div>
+          <div id="bar_${t.idx}" class="color-bar" style="background:${t.color};"></div>
           <div class="t-name">${esc(t.name)}</div>
           <div class="t-price">RM${fmt(t.price)}</div>
-          <div id="own_${t.idx}" class="t-owner"></div>
+          <div id="own_${t.idx}" class="owner-strip"></div>
         `;
       } else {
         const subTxt = t.price ? `RM${fmt(t.price)}` : (t.sub || '');
@@ -1618,7 +1717,7 @@
           <div class="t-ico">${t.icon || '📍'}</div>
           <div class="t-name">${esc(t.name)}</div>
           <div class="t-price">${esc(subTxt)}</div>
-          ${isOwnable(t) ? `<div id="own_${t.idx}" class="t-owner"></div>` : ''}
+          ${isOwnable(t) ? `<div id="own_${t.idx}" class="owner-strip"></div>` : ''}
         `;
       }
 
@@ -1633,7 +1732,7 @@
     tokenElements = [];
     G.players.forEach((p, idx) => {
       const el = document.createElement('div');
-      el.className = 'p-token';
+      el.className = 'board-token';
       el.style.background = p.color;
       el.textContent = p.short;
       ov.appendChild(el);
@@ -1644,7 +1743,7 @@
 
   function getTileCenterPx(idx) {
     const el = tileElements[idx];
-    if (!el) return { x: 800, y: 800 };
+    if (!el) return { x: BOARD_PX / 2, y: BOARD_PX / 2 };
     return { x: el.offsetLeft + el.offsetWidth / 2, y: el.offsetTop + el.offsetHeight / 2 };
   }
 
@@ -1656,11 +1755,7 @@
       if (!grouped[p.pos]) grouped[p.pos] = [];
       grouped[p.pos].push(p.id);
     });
-
-    const offsets = [
-      [-14, -12], [14, -12], [-14, 12], [14, 12],
-      [0, -18], [0, 18], [-20, 0], [20, 0]
-    ];
+    const offsets = [[-14, -12], [14, -12], [-14, 12], [14, 12], [0, -18], [0, 18], [-20, 0], [20, 0]];
 
     G.players.forEach((p) => {
       const tok = tokenElements[p.id];
@@ -1671,7 +1766,7 @@
       const center = getTileCenterPx(p.pos);
       const list = grouped[p.pos] || [p.id];
       const slot = list.indexOf(p.id);
-      const [ox, oy] = list.length === 1 ? [0, 0] : (offsets[slot % offsets.length]);
+      const [ox, oy] = list.length === 1 ? [0, 0] : offsets[slot % offsets.length];
       tok.style.left = `${center.x + ox}px`;
       tok.style.top = `${center.y + oy}px`;
     });
@@ -1686,28 +1781,29 @@
   window.fitBoardToViewport = function (smooth = true) {
     const vp = document.getElementById('viewport');
     const w = vp.clientWidth, h = vp.clientHeight;
-    const scale = Math.min(w / 1600, h / 1600) * 0.96;
-    cam.scale = Math.max(0.2, Math.min(1.6, scale));
-    cam.x = (w - 1600 * cam.scale) / 2;
-    cam.y = (h - 1600 * cam.scale) / 2;
+    const scale = Math.min(w / BOARD_PX, h / BOARD_PX) * 0.96;
+    cam.scale = Math.max(0.18, Math.min(1.6, scale));
+    cam.x = (w - BOARD_PX * cam.scale) / 2;
+    cam.y = (h - BOARD_PX * cam.scale) / 2;
     applyCamera(smooth);
   };
 
-  window.zoomBy = function (factor) {
+  window.zoomBy = function (factor, anchorX = null, anchorY = null) {
     const vp = document.getElementById('viewport');
-    const cx = vp.clientWidth / 2, cy = vp.clientHeight / 2;
+    const cx = anchorX !== null ? anchorX : vp.clientWidth / 2;
+    const cy = anchorY !== null ? anchorY : vp.clientHeight / 2;
     const newScale = Math.max(0.2, Math.min(1.85, cam.scale * factor));
     const ratio = newScale / cam.scale;
     cam.x = cx - (cx - cam.x) * ratio;
     cam.y = cy - (cy - cam.y) * ratio;
     cam.scale = newScale;
-    applyCamera(true);
+    applyCamera(anchorX === null);
   };
 
   function focusTile(idx, smooth = true) {
     const vp = document.getElementById('viewport');
     const c = getTileCenterPx(idx);
-    const targetScale = Math.max(cam.scale, vp.clientWidth < 600 ? 0.65 : 0.88);
+    const targetScale = Math.max(cam.scale, vp.clientWidth < 600 ? 0.68 : 0.9);
     cam.scale = Math.min(1.35, targetScale);
     cam.x = vp.clientWidth / 2 - c.x * cam.scale;
     cam.y = vp.clientHeight / 2 - c.y * cam.scale;
@@ -1728,23 +1824,59 @@
     const vp = document.getElementById('viewport');
     vp.addEventListener('pointerdown', (e) => {
       if (e.target.closest('.cam-controls')) return;
-      cam.dragging = true;
-      cam.startX = e.clientX;
-      cam.startY = e.clientY;
-      cam.origX = cam.x;
-      cam.origY = cam.y;
+      cam.pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      if (cam.pointers.size === 1) {
+        cam.dragging = true;
+        cam.moved = false;
+        cam.startX = e.clientX;
+        cam.startY = e.clientY;
+        cam.origX = cam.x;
+        cam.origY = cam.y;
+      } else if (cam.pointers.size === 2) {
+        cam.dragging = false;
+        const pts = Array.from(cam.pointers.values());
+        cam.pinchStartDist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y) || 1;
+        cam.pinchStartScale = cam.scale;
+      }
     });
+
     window.addEventListener('pointermove', (e) => {
+      if (cam.pointers.has(e.pointerId)) {
+        cam.pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      }
+      if (cam.pointers.size === 2) {
+        const pts = Array.from(cam.pointers.values());
+        const dist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+        const rect = vp.getBoundingClientRect();
+        const midX = ((pts[0].x + pts[1].x) / 2) - rect.left;
+        const midY = ((pts[0].y + pts[1].y) / 2) - rect.top;
+        const desired = Math.max(0.2, Math.min(1.85, cam.pinchStartScale * (dist / cam.pinchStartDist)));
+        window.zoomBy(desired / cam.scale, midX, midY);
+        cam.moved = true;
+        return;
+      }
       if (!cam.dragging) return;
-      cam.x = cam.origX + (e.clientX - cam.startX);
-      cam.y = cam.origY + (e.clientY - cam.startY);
+      const dx = e.clientX - cam.startX;
+      const dy = e.clientY - cam.startY;
+      if (Math.hypot(dx, dy) > 6) cam.moved = true;
+      cam.x = cam.origX + dx;
+      cam.y = cam.origY + dy;
       applyCamera(false);
     });
-    window.addEventListener('pointerup', () => { cam.dragging = false; });
+
+    const endPtr = (e) => {
+      cam.pointers.delete(e.pointerId);
+      if (cam.pointers.size === 0) cam.dragging = false;
+    };
+    window.addEventListener('pointerup', endPtr);
+    window.addEventListener('pointercancel', endPtr);
+
     vp.addEventListener('wheel', (e) => {
       e.preventDefault();
-      window.zoomBy(e.deltaY < 0 ? 1.12 : 0.89);
+      const rect = vp.getBoundingClientRect();
+      window.zoomBy(e.deltaY < 0 ? 1.12 : 0.89, e.clientX - rect.left, e.clientY - rect.top);
     }, { passive: false });
+
     window.addEventListener('resize', () => { if (G) window.fitBoardToViewport(false); });
   }
 
@@ -1757,7 +1889,7 @@
       ? `SAIDINA EXTREME • BILIK ${sess.roomCode}`
       : 'SAIDINA EXTREME • UJI SENDIRI';
     document.getElementById('modeSub').textContent = isOnline
-      ? `${sess.role === 'host' ? 'HOST' : 'TETAMU'} • ${sess.myName} (${sess.brokerName})`
+      ? `${sess.role === 'host' ? 'HOST' : 'TETAMU'} • ${sess.myName}`
       : `${G.players.length} Pemain • 1 Skrin`;
     document.getElementById('chatPanel').classList.toggle('hidden', !isOnline);
 
@@ -1770,7 +1902,7 @@
   }
 
   // =========================================================================
-  // 6. PENYELARASAN TINDAKAN (OFFLINE / HOST / GUEST)
+  // 6. PENYELARASAN TINDAKAN (SOLO & ONLINE HOST-AUTHORITATIVE)
   // =========================================================================
   function dispatch(actionType, payload = {}) {
     AUD.unlock({ autoStartBgm: true });
@@ -1797,11 +1929,9 @@
   }
 
   // =========================================================================
-  // 7. ENJIN PERMAINAN BERSEPADU (SAMBUNG SEMUA KAT. 1 HINGGA KAT. 5)
+  // 7. ENJIN PERMAINAN BERSEPADU (MEMANGGIL SEMUA MODUL KAT. 1–5)
   // =========================================================================
-  function setGameNote(msg, type = 'info') {
-    if (G) G.lastBanner = { msg, type };
-  }
+  function setGameNote(msg, type = 'info') { if (G) G.lastBanner = { msg, type }; }
 
   function enterDebtPhase(debtObj, sfx = 'error') {
     G.pendingDebt = debtObj;
@@ -1812,7 +1942,6 @@
     commitAndSync(sfx);
   }
 
-  /** Pindah ke pemain aktif seterusnya sambil menyemak `skipTurns` (Kat. 4 Zon Bencana). */
   function advanceTurn(sfx = 'turn') {
     closeModal();
     G.hasRolledThisTurn = false;
@@ -1837,10 +1966,10 @@
     }
 
     const n = G.players.length;
-    let safety = 0;
-    while (safety < n * 3) {
+    let guard = 0;
+    while (guard < n * 3) {
       G.turnIdx = (G.turnIdx + 1) % n;
-      safety++;
+      guard++;
       const nxt = G.players[G.turnIdx];
       if (nxt.bankrupt) continue;
 
@@ -1863,483 +1992,459 @@
     }
   }
 
-  /** Pemproses berpusat untuk semua tindakan pemain (Solo & Online Host-Authoritative). */
   async function processAuthoritativeAction(actorId, type, payload = {}) {
-    if (!G || G.phase === 'GAME_OVER' || isAnimating) return;
+    try {
+      if (!G || G.phase === 'GAME_OVER' || isAnimating) return;
 
-    // 1) Jawapan Barter boleh dihantar oleh penerima (`toId`) atau dibatal penghantar (`fromId`)
-    if (type === 'BARTER_RESPOND') {
-      if (!G.pendingBarter) return;
-      const b = G.pendingBarter;
-      if (NET.getSession().mode === 'online' && actorId !== b.toId) return;
-      G.pendingBarter = null;
-      const fromP = G.players[b.fromId];
-      const toP = G.players[b.toId];
-      if (!payload.accept) {
-        addLog(`❌ ${toP.name} menolak tawaran barter daripada ${fromP.name}.`, 'warn');
-        setGameNote(`❌ Tawaran barter ditolak oleh ${toP.name}.`, 'warn');
-        closeModal();
-        commitAndSync('error');
-        return;
-      }
-      // Sahkan baki & hakmilik sekali lagi
-      const valid = fromP.cash >= b.myCash && toP.cash >= b.theirCash
-        && b.myPropIds.every((i) => G.props[i].owner === fromP.id && G.props[i].houses === 0 && !G.props[i].hotel)
-        && b.theirPropIds.every((i) => G.props[i].owner === toP.id && G.props[i].houses === 0 && !G.props[i].hotel);
-      if (!valid) {
-        addLog('⚠️ Barter dibatalkan kerana status aset atau baki berubah.', 'bad');
-        closeModal();
-        commitAndSync('error');
-        return;
-      }
-      fromP.cash -= b.myCash;
-      toP.cash -= b.theirCash;
-      K1.addCashCapped(toP, b.myCash);
-      K1.addCashCapped(fromP, b.theirCash);
-      b.myPropIds.forEach((i) => { G.props[i].owner = toP.id; });
-      b.theirPropIds.forEach((i) => { G.props[i].owner = fromP.id; });
-      if (b.myShield) K3.transferStoredCard(fromP, toP, 'rentShield', 1);
-      if (b.myJail) K3.transferStoredCard(fromP, toP, 'jailFree', 1);
-      if (b.theirShield) K3.transferStoredCard(toP, fromP, 'rentShield', 1);
-      if (b.theirJail) K3.transferStoredCard(toP, fromP, 'jailFree', 1);
-      addLog(`🤝 BARTER BERJAYA antara ${fromP.name} dan ${toP.name}!`, 'good');
-      setGameNote(`🤝 Barter antara ${fromP.name} & ${toP.name} selesai!`, 'ok');
-      closeModal();
-      commitAndSync('barter');
-      return;
-    }
-
-    if (type === 'BARTER_CANCEL') {
-      if (G.pendingBarter && (NET.getSession().mode !== 'online' || actorId === G.pendingBarter.fromId)) {
+      // 1) Jawapan / Batal Barter
+      if (type === 'BARTER_RESPOND') {
+        if (!G.pendingBarter) return;
+        const b = G.pendingBarter;
+        if (NET.getSession().mode === 'online' && actorId !== b.toId) return;
         G.pendingBarter = null;
-        addLog('🤝 Tawaran barter dibatalkan.', 'info');
+        const fromP = G.players[b.fromId];
+        const toP = G.players[b.toId];
+        if (!payload.accept) {
+          addLog(`❌ ${toP.name} menolak tawaran barter daripada ${fromP.name}.`, 'warn');
+          setGameNote(`❌ Tawaran barter ditolak oleh ${toP.name}.`, 'warn');
+          closeModal();
+          commitAndSync('error');
+          return;
+        }
+        const valid = fromP.cash >= b.myCash && toP.cash >= b.theirCash
+          && b.myPropIds.every((i) => G.props[i].owner === fromP.id && G.props[i].houses === 0 && !G.props[i].hotel)
+          && b.theirPropIds.every((i) => G.props[i].owner === toP.id && G.props[i].houses === 0 && !G.props[i].hotel);
+        if (!valid) {
+          addLog('⚠️ Barter dibatalkan kerana status aset atau baki berubah.', 'bad');
+          closeModal();
+          commitAndSync('error');
+          return;
+        }
+        fromP.cash -= b.myCash;
+        toP.cash -= b.theirCash;
+        K1.addCashCapped(toP, b.myCash);
+        K1.addCashCapped(fromP, b.theirCash);
+        b.myPropIds.forEach((i) => { G.props[i].owner = toP.id; });
+        b.theirPropIds.forEach((i) => { G.props[i].owner = fromP.id; });
+        if (b.myShield) K3.transferStoredCard(fromP, toP, 'rentShield', 1);
+        if (b.myJail) K3.transferStoredCard(fromP, toP, 'jailFree', 1);
+        if (b.theirShield) K3.transferStoredCard(toP, fromP, 'rentShield', 1);
+        if (b.theirJail) K3.transferStoredCard(toP, fromP, 'jailFree', 1);
+        addLog(`🤝 BARTER BERJAYA antara ${fromP.name} dan ${toP.name}!`, 'good');
+        setGameNote(`🤝 Barter antara ${fromP.name} & ${toP.name} selesai!`, 'ok');
+        closeModal();
+        commitAndSync('barter');
+        return;
+      }
+
+      if (type === 'BARTER_CANCEL') {
+        if (G.pendingBarter && (NET.getSession().mode !== 'online' || actorId === G.pendingBarter.fromId)) {
+          G.pendingBarter = null;
+          addLog('🤝 Tawaran barter dibatalkan.', 'info');
+          closeModal();
+          commitAndSync('click');
+        }
+        return;
+      }
+
+      if (G.pendingBarter) return;
+      if (NET.getSession().mode === 'online' && actorId !== G.turnIdx) return;
+      const p = curPlayer();
+      if (!p || p.bankrupt) return;
+
+      // 2) Hantar Tawaran Barter (hanya sebelum baling dadu)
+      if (type === 'BARTER_PROPOSE') {
+        if (G.phase !== 'ROLL' || G.hasRolledThisTurn || G.doubleStreak > 0) return;
+        G.pendingBarter = { ...payload, fromId: p.id, uid: `b_${Date.now()}` };
+        addLog(`🤝 ${p.name} menghantar tawaran barter kepada ${G.players[payload.toId].name}.`, 'info');
+        setGameNote(`📩 Menunggu jawapan barter daripada ${G.players[payload.toId].name}...`, 'warn');
         closeModal();
         commitAndSync('click');
-      }
-      return;
-    }
-
-    // Sekat tindakan lain selagi rundingan barter sedang menunggu jawapan
-    if (G.pendingBarter) return;
-
-    // Semakan hak giliran dalam mod Online
-    if (NET.getSession().mode === 'online' && actorId !== G.turnIdx) return;
-    const p = curPlayer();
-    if (!p || p.bankrupt) return;
-
-    // 2) PROPOSE BARTER (Hanya sebelum baling dadu)
-    if (type === 'BARTER_PROPOSE') {
-      if (G.phase !== 'ROLL' || G.hasRolledThisTurn || G.doubleStreak > 0) return;
-      G.pendingBarter = { ...payload, fromId: p.id, uid: `b_${Date.now()}` };
-      addLog(`🤝 ${p.name} menghantar tawaran barter kepada ${G.players[payload.toId].name}.`, 'info');
-      setGameNote(`📩 Menunggu jawapan barter daripada ${G.players[payload.toId].name}...`, 'warn');
-      closeModal();
-      commitAndSync('click');
-      return;
-    }
-
-    // 3) URUS ASET (Jual bangunan 50%, Gadai 50%, Tebus +20%, Langsaikan Pinjaman Awal)
-    if (type === 'SELL_BLDG') {
-      const res = K1.sellBuildingHalfPrice(G, p.id, payload.tileIdx);
-      if (res.ok) { addLog(`🔨 ${res.message}`, 'warn'); commitAndSync('cash'); }
-      return;
-    }
-    if (type === 'MORTGAGE') {
-      const idx = payload.tileIdx;
-      const res = K1.isLandTile(idx) ? K1.mortgageLand(G, p.id, idx) : K2.mortgageAsset(G, p.id, idx);
-      if (res.ok) { addLog(`🏦 ${res.message}`, 'warn'); commitAndSync('cash'); }
-      return;
-    }
-    if (type === 'REDEEM') {
-      const idx = payload.tileIdx;
-      const res = K1.isLandTile(idx) ? K1.redeemLand(G, p.id, idx) : K2.redeemAsset(G, p.id, idx);
-      if (res.ok) { addLog(`✅ ${res.message}`, 'good'); commitAndSync('buy'); }
-      return;
-    }
-    if (type === 'REPAY_LOAN_EARLY') {
-      const res = K5.repayLoanEarly(G, p.id);
-      if (res.ok) { addLog(res.message, 'good'); setGameNote(res.message, 'ok'); commitAndSync('buy'); }
-      return;
-    }
-
-    // 4) SELESAI HUTANG & ISYTIHAR BANKRAP (v1.4)
-    if (type === 'PAY_DEBT') {
-      if (G.phase !== 'DEBT' || !G.pendingDebt) return;
-      const d = G.pendingDebt;
-      if (p.cash < d.amount) return;
-      p.cash -= d.amount;
-      if (d.distributePerOther) {
-        activePlayers().forEach((o) => { if (o.id !== p.id) K1.addCashCapped(o, d.distributePerOther); });
-      } else if (d.toPlayerId !== null && d.toPlayerId !== undefined) {
-        K1.addCashCapped(G.players[d.toPlayerId], d.amount);
-      } else if (d.toPeti) {
-        K4.depositToPeti(G, d.amount, d.reason);
-        pulsePetiVault();
-      }
-      if (d.releaseFromJailOnPaid) p.inJail = false;
-      if (d.clearLoanOnPaid) p.loan = null;
-
-      addLog(`✅ ${p.name} berjaya melunaskan hutang RM${fmt(d.amount)} (${d.reason})!`, 'good');
-      setGameNote(`✅ Hutang RM${fmt(d.amount)} telah diselesaikan.`, 'ok');
-      const nextPh = d.nextPhase || 'END_TURN';
-      G.pendingDebt = null;
-      closeModal();
-      if (nextPh === 'AUTO_END_TURN') advanceTurn('cash');
-      else { G.phase = nextPh; commitAndSync('cash'); }
-      return;
-    }
-
-    if (type === 'DECLARE_BANKRUPT') {
-      const k1Rel = K1.releasePlayerLandsToBank(G, p.id);
-      const k2Rel = K2.releasePlayerAssetsToBank(G, p.id);
-      K3.clearPlayerKat3OnBankrupt(p);
-      K4.clearPlayerKat4OnBankrupt(p);
-      K5.clearPlayerKat5OnBankrupt(p);
-      p.cash = 0;
-      p.bankrupt = true;
-      G.pendingDebt = null;
-      G.pendingRent = null;
-      const totalRet = k1Rel.returnedLands + k2Rel.returnedCount;
-      addLog(`💀 ${p.name} ISYTIHAR BANKRAP! Kesemua ${totalRet} aset pulang menjadi hak milik Bank (terbuka untuk dibeli semula).`, 'bad');
-      setGameNote(`💀 ${p.name} telah bankrap dan tersingkir daripada permainan!`, 'danger');
-      closeModal();
-      advanceTurn('bankrupt');
-      return;
-    }
-
-    // 5) FASA PENJARA (KATEGORI 4 + E07)
-    if (type === 'JAIL_PAY_DIRECT') {
-      const res = K4.payJailDirect(G, p.id);
-      if (res.ok) {
-        pulsePetiVault();
-        addLog(res.message, 'warn');
-        advanceTurn('jail');
-      }
-      return;
-    }
-    if (type === 'JAIL_USE_E07') {
-      const res = K4.useJailFreeCard(G, p.id);
-      if (res.ok) {
-        addLog(res.message, 'good');
-        advanceTurn('cash');
-      }
-      return;
-    }
-    if (type === 'JAIL_ROLL_DOUBLE') {
-      if (G.phase !== 'JAIL') return;
-      AUD.playSfx('dice');
-      const res = K4.attemptJailDoubleRoll(G, p.id);
-      if (!res.ok) return;
-      addLog(res.message, res.status === 'FREED_DOUBLE' ? 'good' : 'warn');
-      if (res.status === 'DEBT_REQUIRED') {
-        enterDebtPhase(res.debt, 'error');
-      } else if (res.endTurn) {
-        if (res.toPeti) pulsePetiVault();
-        advanceTurn(res.status === 'FREED_DOUBLE' ? 'double' : 'jail');
-      } else {
-        setGameNote(res.message, 'warn');
-        commitAndSync('error');
-      }
-      return;
-    }
-
-    // 6) BALING 2× DADU D12 & PERGERAKAN TOKEN
-    if (type === 'ROLL_DICE') {
-      if (G.phase !== 'ROLL') return;
-      await executeRollAndMove(p);
-      return;
-    }
-
-    // 7) BELI / LANGKAU TAPAK (KATEGORI 1 & 2)
-    if (type === 'BUY_PROP') {
-      if (G.phase !== 'BUY_DECISION') return;
-      const idx = p.pos;
-      const res = K1.isLandTile(idx)
-        ? K1.buyLand(G, p.id, idx, { isDouble: false })
-        : K2.buyAsset(G, p.id, idx, { isDouble: false });
-      if (!res.ok) return;
-      addLog(`🏡 ${res.message}`, 'good');
-      setGameNote(`🏡 ${res.message}`, 'ok');
-      G.phase = 'END_TURN';
-      commitAndSync('buy');
-      return;
-    }
-    if (type === 'SKIP_BUY') {
-      if (G.phase !== 'BUY_DECISION') return;
-      addLog(`⏭️ ${p.name} memilih untuk tidak membeli ${TILES[p.pos].name}.`, 'info');
-      G.phase = 'END_TURN';
-      commitAndSync('click');
-      return;
-    }
-
-    // 8) BAYAR SEWA / GUNA E06 PAS VIP KALIS SEWA
-    if (type === 'USE_RENT_SHIELD') {
-      if (G.phase !== 'PAY_RENT' || !G.pendingRent) return;
-      const res = K3.useRentShieldCard(p);
-      if (!res.ok) return;
-      const tile = TILES[G.pendingRent.tileIdx];
-      addLog(`${res.message} (Jimat RM${fmt(G.pendingRent.amount)} di ${tile.name})`, 'good');
-      setGameNote(`🛡️ Pas VIP Kalis Sewa digunakan! Sewa RM${fmt(G.pendingRent.amount)} dibatalkan 100%.`, 'ok');
-      G.pendingRent = null;
-      G.phase = 'END_TURN';
-      closeModal();
-      commitAndSync('cash');
-      return;
-    }
-    if (type === 'PAY_RENT') {
-      if (G.phase !== 'PAY_RENT' || !G.pendingRent) return;
-      const r = G.pendingRent;
-      if (p.cash < r.amount) return;
-      p.cash -= r.amount;
-      const owner = G.players[r.ownerId];
-      const credit = K1.addCashCapped(owner, r.amount);
-      addLog(`💸 ${p.name} membayar sewa RM${fmt(r.amount)} kepada ${owner.name} (${TILES[r.tileIdx].name}).${credit.overflow > 0 ? ` (Had RM50K: lebihan RM${fmt(credit.overflow)} ke Bank)` : ''}`, 'warn');
-      setGameNote(`💸 Bayaran sewa RM${fmt(r.amount)} selesai.`, 'ok');
-      G.pendingRent = null;
-      G.phase = 'END_TURN';
-      closeModal();
-      commitAndSync('rent');
-      return;
-    }
-    if (type === 'ENTER_DEBT_FROM_RENT') {
-      if (G.phase !== 'PAY_RENT' || !G.pendingRent) return;
-      const r = G.pendingRent;
-      G.pendingRent = null;
-      closeModal();
-      enterDebtPhase({
-        amount: r.amount,
-        toPlayerId: r.ownerId,
-        toPeti: false,
-        reason: `Bil Sewa ${TILES[r.tileIdx].name} kepada ${G.players[r.ownerId].name}`,
-        nextPhase: 'END_TURN'
-      });
-      return;
-    }
-
-    // 9) BINA RUMAH (1–4) / NAIK TARAF HOTEL (PERATURAN v1.4: TERUS TAMAT GILIRAN)
-    if (type === 'BUILD_HOUSES') {
-      const res = K1.buildHouses(G, p.id, payload.tileIdx, payload.qty);
-      if (!res.ok) return;
-      addLog(`🏠 ${res.message}`, 'good');
-      closeModal();
-      advanceTurn('build');
-      return;
-    }
-    if (type === 'UPGRADE_HOTEL') {
-      const res = K1.upgradeToHotel(G, p.id, payload.tileIdx);
-      if (!res.ok) return;
-      addLog(`🏨 ${res.message}`, 'good');
-      closeModal();
-      advanceTurn('build');
-      return;
-    }
-    if (type === 'SKIP_BUILD') {
-      if (G.phase !== 'BUILD_OWN') return;
-      G.phase = 'END_TURN';
-      closeModal();
-      commitAndSync('click');
-      return;
-    }
-
-    // 10) LAKSANA KAD KEPUTUSAN (DEK 1) & KAD RISIKO EXTREME (DEK 2)
-    if (type === 'EXEC_DECISION_CARD') {
-      if (G.phase !== 'CARD_DECISION' || !G.pendingCard) return;
-      const card = G.pendingCard.card;
-      G.pendingCard = null;
-      closeModal();
-      const res = K3.resolveDecisionCard(G, p.id, card);
-      if (!res.ok) return;
-
-      // Pastikan Pinjaman Bank (Kat. 5) juga menyusut jika kad membawa pemain lintas/ke #0 MULA
-      let loanMatDebt = null;
-      if (res.status === 'MOVED_TO_START' || res.passedStart) {
-        const lt = K5.processLoanTickAtStart(G, p.id);
-        if (lt && lt.message) addLog(lt.message, lt.status === 'DEBT_REQUIRED' ? 'bad' : 'warn');
-        if (lt && lt.status === 'DEBT_REQUIRED') loanMatDebt = lt.debt;
+        return;
       }
 
-      if (res.message) addLog(res.message, res.cashDelta > 0 ? 'good' : (res.status === 'JAILED' ? 'bad' : 'info'));
-      if (res.toPeti) pulsePetiVault();
-      if (res.fifoResult && res.fifoResult.activatedEvent) {
-        addLog(`🌍 ACARA GLOBAL AKTIF (${p.name}): ${res.fifoResult.activatedEvent.icon} ${res.fifoResult.activatedEvent.title}!`, 'warn');
+      // 3) Urus Aset (Jual 50%, Gadai 50%, Tebus +20%, Langsai Loan Awal)
+      if (type === 'SELL_BLDG') {
+        const res = K1.sellBuildingHalfPrice(G, p.id, payload.tileIdx);
+        if (res.ok) { addLog(`🔨 ${res.message}`, 'warn'); commitAndSync('cash'); }
+        return;
+      }
+      if (type === 'MORTGAGE') {
+        const idx = payload.tileIdx;
+        const res = K1.isLandTile(idx) ? K1.mortgageLand(G, p.id, idx) : K2.mortgageAsset(G, p.id, idx);
+        if (res.ok) { addLog(`🏦 ${res.message}`, 'warn'); commitAndSync('cash'); }
+        return;
+      }
+      if (type === 'REDEEM') {
+        const idx = payload.tileIdx;
+        const res = K1.isLandTile(idx) ? K1.redeemLand(G, p.id, idx) : K2.redeemAsset(G, p.id, idx);
+        if (res.ok) { addLog(`✅ ${res.message}`, 'good'); commitAndSync('buy'); }
+        return;
+      }
+      if (type === 'REPAY_LOAN_EARLY') {
+        const res = K5.repayLoanEarly(G, p.id);
+        if (res.ok) { addLog(res.message, 'good'); setGameNote(res.message, 'ok'); commitAndSync('buy'); }
+        return;
       }
 
-      if (res.status === 'DEBT_REQUIRED') {
-        enterDebtPhase(res.debt, 'error');
-      } else if (loanMatDebt) {
-        enterDebtPhase(loanMatDebt, 'error');
-      } else if (res.endTurn || res.status === 'JAILED') {
-        advanceTurn('jail');
-      } else {
-        setGameNote(res.message, res.cashDelta > 0 ? 'ok' : 'info');
-        G.phase = res.nextPhase || 'END_TURN';
-        commitAndSync(res.cashDelta > 0 ? 'cash' : 'card');
-        if (autoZoomEnabled) focusTile(p.pos, true);
-      }
-      return;
-    }
+      // 4) Selesai Hutang & Isytihar Bankrap (v1.4)
+      if (type === 'PAY_DEBT') {
+        if (G.phase !== 'DEBT' || !G.pendingDebt) return;
+        const d = G.pendingDebt;
+        if (p.cash < d.amount) return;
+        p.cash -= d.amount;
+        if (d.distributePerOther) {
+          activePlayers().forEach((o) => { if (o.id !== p.id) K1.addCashCapped(o, d.distributePerOther); });
+        } else if (d.toPlayerId !== null && d.toPlayerId !== undefined) {
+          K1.addCashCapped(G.players[d.toPlayerId], d.amount);
+        } else if (d.toPeti) {
+          K4.depositToPeti(G, d.amount, d.reason);
+          pulsePetiVault();
+        }
+        if (d.releaseFromJailOnPaid) p.inJail = false;
+        if (d.clearLoanOnPaid) p.loan = null;
 
-    if (type === 'EXEC_EXTREME_CARD') {
-      if (G.phase !== 'CARD_EXTREME' || !G.pendingCard) return;
-      const card = G.pendingCard.card;
-      G.pendingCard = null;
-      closeModal();
-      const res = K3.resolveExtremeCard(G, p.id, card.code, {
-        targetVal: payload.targetVal !== undefined ? payload.targetVal : null,
-        getNetWorthFn: (st, pid) => getNetWorthBreakdown(st, pid).total
-      });
-      if (!res.ok) return;
-
-      let loanMatDebt = null;
-      if (res.passedStart) {
-        const lt = K5.processLoanTickAtStart(G, p.id);
-        if (lt && lt.message) addLog(lt.message, lt.status === 'DEBT_REQUIRED' ? 'bad' : 'warn');
-        if (lt && lt.status === 'DEBT_REQUIRED') loanMatDebt = lt.debt;
+        addLog(`✅ ${p.name} melunaskan hutang RM${fmt(d.amount)} (${d.reason})!`, 'good');
+        setGameNote(`✅ Hutang RM${fmt(d.amount)} telah diselesaikan.`, 'ok');
+        const nextPh = d.nextPhase || 'END_TURN';
+        G.pendingDebt = null;
+        closeModal();
+        if (nextPh === 'AUTO_END_TURN') advanceTurn('cash');
+        else { G.phase = nextPh; commitAndSync('cash'); }
+        return;
       }
 
-      if (res.message) addLog(res.message, res.cashDelta > 0 ? 'good' : 'warn');
-      if (res.toPeti) pulsePetiVault();
-      if (res.fifoResult && res.fifoResult.activatedEvent) {
-        addLog(`🌍 ACARA GLOBAL AKTIF (${p.name}): ${res.fifoResult.activatedEvent.icon} ${res.fifoResult.activatedEvent.title}!`, 'warn');
+      if (type === 'DECLARE_BANKRUPT') {
+        const k1Rel = K1.releasePlayerLandsToBank(G, p.id);
+        const k2Rel = K2.releasePlayerAssetsToBank(G, p.id);
+        K3.clearPlayerKat3OnBankrupt(p);
+        K4.clearPlayerKat4OnBankrupt(p);
+        K5.clearPlayerKat5OnBankrupt(p);
+        p.cash = 0;
+        p.bankrupt = true;
+        G.pendingDebt = null;
+        G.pendingRent = null;
+        addLog(`💀 ${p.name} ISYTIHAR BANKRAP! Kesemua ${k1Rel.returnedLands + k2Rel.returnedCount} aset pulang kepada Bank.`, 'bad');
+        setGameNote(`💀 ${p.name} telah bankrap dan tersingkir!`, 'danger');
+        closeModal();
+        advanceTurn('bankrupt');
+        return;
       }
 
-      if (res.status === 'DEBT_REQUIRED') {
-        enterDebtPhase(res.debt, 'error');
-      } else if (loanMatDebt) {
-        enterDebtPhase(loanMatDebt, 'error');
-      } else if (res.endTurn || res.status === 'JAILED') {
-        advanceTurn('jail');
-      } else {
-        setGameNote(res.message, res.status === 'MOVED_CAN_BUY' ? 'ok' : 'warn');
-        G.phase = res.nextPhase || 'END_TURN';
-        commitAndSync('extreme');
-        if (autoZoomEnabled) focusTile(p.pos, true);
+      // 5) Penjara (Kategori 4 + E07)
+      if (type === 'JAIL_PAY_DIRECT') {
+        const res = K4.payJailDirect(G, p.id);
+        if (res.ok) { pulsePetiVault(); addLog(res.message, 'warn'); advanceTurn('jail'); }
+        return;
       }
-      return;
-    }
+      if (type === 'JAIL_USE_E07') {
+        const res = K4.useJailFreeCard(G, p.id);
+        if (res.ok) { addLog(res.message, 'good'); advanceTurn('cash'); }
+        return;
+      }
+      if (type === 'JAIL_ROLL_DOUBLE') {
+        if (G.phase !== 'JAIL') return;
+        AUD.playSfx('dice');
+        const res = K4.attemptJailDoubleRoll(G, p.id);
+        if (!res.ok) return;
+        addLog(res.message, res.status === 'FREED_DOUBLE' ? 'good' : 'warn');
+        if (res.status === 'DEBT_REQUIRED') enterDebtPhase(res.debt, 'error');
+        else if (res.endTurn) {
+          if (res.toPeti) pulsePetiVault();
+          advanceTurn(res.status === 'FREED_DOUBLE' ? 'double' : 'jail');
+        } else {
+          setGameNote(res.message, 'warn');
+          commitAndSync('error');
+        }
+        return;
+      }
 
-    // 11) KATEGORI 4 — PILIHAN #36 ZON BENCANA
-    if (type === 'DISASTER_CHOICE') {
-      if (G.phase !== 'DISASTER_CHOICE') return;
-      closeModal();
-      const res = K4.resolveDisasterChoice(G, p.id, payload.choice);
-      if (!res.ok) return;
-      addLog(res.message, res.status === 'DEBT_REQUIRED' ? 'bad' : 'warn');
-      if (res.status === 'DEBT_REQUIRED') {
-        enterDebtPhase(res.debt, 'error');
-      } else {
-        if (res.toPeti) pulsePetiVault();
-        setGameNote(res.message, 'warn');
+      // 6) Baling 2× D12 & Pergerakan Token
+      if (type === 'ROLL_DICE') {
+        if (G.phase !== 'ROLL') return;
+        await executeRollAndMove(p);
+        return;
+      }
+
+      // 7) Beli / Langkau Aset (Kat. 1 & Kat. 2)
+      if (type === 'BUY_PROP') {
+        if (G.phase !== 'BUY_DECISION') return;
+        const idx = p.pos;
+        const res = K1.isLandTile(idx)
+          ? K1.buyLand(G, p.id, idx, { isDouble: false })
+          : K2.buyAsset(G, p.id, idx, { isDouble: false });
+        if (!res.ok) return;
+        addLog(`🏡 ${res.message}`, 'good');
+        setGameNote(`🏡 ${res.message}`, 'ok');
         G.phase = 'END_TURN';
-        commitAndSync('rent');
+        commitAndSync('buy');
+        return;
       }
-      return;
-    }
-
-    // 12) KATEGORI 5 — TELEPORT ETS (#15 <-> #55)
-    if (type === 'TELEPORT_ETS') {
-      if (G.phase !== 'SPECIAL_TELEPORT') return;
-      closeModal();
-      const res = K5.executeTeleportETS(G, p.id, Boolean(payload.accept));
-      if (!res.ok) return;
-      addLog(res.message, res.status === 'TELEPORTED' ? 'good' : 'info');
-      if (res.fifoResult && res.fifoResult.activatedEvent) {
-        addLog(`🌍 ACARA GLOBAL AKTIF (${p.name}): ${res.fifoResult.activatedEvent.icon} ${res.fifoResult.activatedEvent.title}!`, 'warn');
-      }
-      if (res.loanTickResult && res.loanTickResult.message) {
-        addLog(res.loanTickResult.message, res.status === 'DEBT_REQUIRED' ? 'bad' : 'warn');
-      }
-      if (res.status === 'DEBT_REQUIRED') {
-        enterDebtPhase(res.debt, 'error');
-      } else if (res.endTurn) {
-        if (autoZoomEnabled) focusTile(p.pos, true);
-        advanceTurn('teleport');
-      } else {
+      if (type === 'SKIP_BUY') {
+        if (G.phase !== 'BUY_DECISION') return;
+        addLog(`⏭️ ${p.name} memilih untuk tidak membeli ${TILES[p.pos].name}.`, 'info');
         G.phase = 'END_TURN';
         commitAndSync('click');
+        return;
       }
-      return;
-    }
 
-    // 13) KATEGORI 5 — PASARAN GELAP (#32)
-    if (type === 'BLACK_MARKET_BUY') {
-      if (G.phase !== 'SPECIAL_BLACK_MARKET') return;
-      closeModal();
-      const res = K5.buyBlackMarketItem(G, p.id, payload.itemCode, { targetTileIdx: payload.targetTileIdx });
-      if (!res.ok) return;
-      addLog(res.message, payload.itemCode === 'SKIP' ? 'info' : 'warn');
-      setGameNote(res.message, payload.itemCode === 'SKIP' ? 'info' : 'ok');
-      G.phase = 'END_TURN';
-      commitAndSync(payload.itemCode === 'SKIP' ? 'click' : 'extreme');
-      return;
-    }
+      // 8) Sewa & E06 Pas VIP Kalis Sewa
+      if (type === 'USE_RENT_SHIELD') {
+        if (G.phase !== 'PAY_RENT' || !G.pendingRent) return;
+        const res = K3.useRentShieldCard(p);
+        if (!res.ok) return;
+        addLog(`${res.message} (Jimat RM${fmt(G.pendingRent.amount)} di ${TILES[G.pendingRent.tileIdx].name})`, 'good');
+        setGameNote(`🛡️ Pas VIP Kalis Sewa digunakan! Sewa RM${fmt(G.pendingRent.amount)} dibatalkan 100%.`, 'ok');
+        G.pendingRent = null;
+        G.phase = 'END_TURN';
+        closeModal();
+        commitAndSync('cash');
+        return;
+      }
+      if (type === 'PAY_RENT') {
+        if (G.phase !== 'PAY_RENT' || !G.pendingRent) return;
+        const r = G.pendingRent;
+        if (p.cash < r.amount) return;
+        p.cash -= r.amount;
+        const owner = G.players[r.ownerId];
+        const credit = K1.addCashCapped(owner, r.amount);
+        addLog(`💸 ${p.name} membayar sewa RM${fmt(r.amount)} kepada ${owner.name} (${TILES[r.tileIdx].name}).${credit.overflow > 0 ? ` (Had RM50K: lebihan RM${fmt(credit.overflow)} → Bank)` : ''}`, 'warn');
+        setGameNote(`💸 Bayaran sewa RM${fmt(r.amount)} selesai.`, 'ok');
+        G.pendingRent = null;
+        G.phase = 'END_TURN';
+        closeModal();
+        commitAndSync('rent');
+        return;
+      }
+      if (type === 'ENTER_DEBT_FROM_RENT') {
+        if (G.phase !== 'PAY_RENT' || !G.pendingRent) return;
+        const r = G.pendingRent;
+        G.pendingRent = null;
+        closeModal();
+        enterDebtPhase({
+          amount: r.amount,
+          toPlayerId: r.ownerId,
+          toPeti: false,
+          reason: `Bil Sewa ${TILES[r.tileIdx].name} kepada ${G.players[r.ownerId].name}`,
+          nextPhase: 'END_TURN'
+        });
+        return;
+      }
 
-    // 14) KATEGORI 5 — KASINO D12 (#46)
-    if (type === 'CASINO_PLAY') {
-      if (G.phase !== 'SPECIAL_CASINO') return;
-      closeModal();
-      const res = K5.playCasinoD12(G, p.id, payload);
-      if (!res.ok) return;
-      addLog(res.message, res.status === 'WON' ? 'good' : 'bad');
-      setGameNote(res.message, res.status === 'WON' ? 'ok' : 'danger');
-      if (res.toPeti) pulsePetiVault();
-      G.phase = 'END_TURN';
-      commitAndSync(res.status === 'WON' ? 'casinoWin' : 'casinoLose', {
-        icon: '🎰',
-        title: res.status === 'WON' ? `KASINO MENANG ${res.multiplier}×! (D12: ${res.roll})` : `KASINO KALAH (D12: ${res.roll})`,
-        sub: res.status === 'WON' ? `Terima +RM${fmt(res.received)}` : `RM${fmt(res.bet)} masuk Peti Jackpot`
-      });
-      return;
-    }
-    if (type === 'CASINO_SKIP') {
-      if (G.phase !== 'SPECIAL_CASINO') return;
-      closeModal();
-      addLog(`🎰 ${p.name} keluar selamat daripada Kasino D12.`, 'info');
-      G.phase = 'END_TURN';
-      commitAndSync('click');
-      return;
-    }
+      // 9) Bina Rumah (1–4) / Naik Taraf Hotel (v1.4: terus tamat giliran)
+      if (type === 'BUILD_HOUSES') {
+        const res = K1.buildHouses(G, p.id, payload.tileIdx, payload.qty);
+        if (!res.ok) return;
+        addLog(`🏠 ${res.message}`, 'good');
+        closeModal();
+        advanceTurn('build');
+        return;
+      }
+      if (type === 'UPGRADE_HOTEL') {
+        const res = K1.upgradeToHotel(G, p.id, payload.tileIdx);
+        if (!res.ok) return;
+        addLog(`🏨 ${res.message}`, 'good');
+        closeModal();
+        advanceTurn('build');
+        return;
+      }
+      if (type === 'SKIP_BUILD') {
+        if (G.phase !== 'BUILD_OWN') return;
+        G.phase = 'END_TURN';
+        closeModal();
+        commitAndSync('click');
+        return;
+      }
 
-    // 15) KATEGORI 5 — BURSA SAHAM (#72: DIVIDEN & PINJAMAN BANK)
-    if (type === 'STOCK_DIVIDEND') {
-      if (G.phase !== 'SPECIAL_STOCK_EXCHANGE') return;
-      closeModal();
-      const res = K5.claimStockDividend(G, p.id);
-      if (!res.ok) return;
-      addLog(res.message, 'good');
-      setGameNote(res.message, 'ok');
-      G.phase = 'END_TURN';
-      commitAndSync('cash');
-      return;
-    }
-    if (type === 'STOCK_LOAN') {
-      if (G.phase !== 'SPECIAL_STOCK_EXCHANGE') return;
-      closeModal();
-      const res = K5.takeEmergencyLoan(G, p.id, payload.packageId);
-      if (!res.ok) return;
-      addLog(res.message, 'warn');
-      setGameNote(res.message, 'warn');
-      G.phase = 'END_TURN';
-      commitAndSync('cash');
-      return;
-    }
-    if (type === 'STOCK_SKIP') {
-      if (G.phase !== 'SPECIAL_STOCK_EXCHANGE') return;
-      closeModal();
-      addLog(`📈 ${p.name} melangkau Bursa Saham.`, 'info');
-      G.phase = 'END_TURN';
-      commitAndSync('click');
-      return;
-    }
+      // 10) Kad Keputusan (Dek 1) & Risiko Extreme (Dek 2)
+      if (type === 'EXEC_DECISION_CARD') {
+        if (G.phase !== 'CARD_DECISION' || !G.pendingCard) return;
+        const card = G.pendingCard.card;
+        G.pendingCard = null;
+        closeModal();
+        const res = K3.resolveDecisionCard(G, p.id, card);
+        if (!res.ok) return;
 
-    // 16) TAMAT GILIRAN
-    if (type === 'END_TURN') {
-      if (G.phase !== 'END_TURN') return;
-      advanceTurn('turn');
+        let loanDebt = null;
+        if (res.status === 'MOVED_TO_START' || res.passedStart) {
+          const lt = K5.processLoanTickAtStart(G, p.id);
+          if (lt && lt.message) addLog(lt.message, lt.status === 'DEBT_REQUIRED' ? 'bad' : 'warn');
+          if (lt && lt.status === 'DEBT_REQUIRED') loanDebt = lt.debt;
+        }
+        if (res.message) addLog(res.message, res.cashDelta > 0 ? 'good' : (res.status === 'JAILED' ? 'bad' : 'info'));
+        if (res.toPeti) pulsePetiVault();
+        if (res.fifoResult && res.fifoResult.activatedEvent) {
+          addLog(`🌍 ACARA GLOBAL AKTIF (${p.name}): ${res.fifoResult.activatedEvent.icon} ${res.fifoResult.activatedEvent.title}!`, 'warn');
+        }
+        if (res.status === 'DEBT_REQUIRED') enterDebtPhase(res.debt, 'error');
+        else if (loanDebt) enterDebtPhase(loanDebt, 'error');
+        else if (res.endTurn || res.status === 'JAILED') advanceTurn('jail');
+        else {
+          setGameNote(res.message, res.cashDelta > 0 ? 'ok' : 'info');
+          G.phase = res.nextPhase || 'END_TURN';
+          commitAndSync(res.cashDelta > 0 ? 'cash' : 'card');
+          if (autoZoomEnabled) focusTile(p.pos, true);
+        }
+        return;
+      }
+
+      if (type === 'EXEC_EXTREME_CARD') {
+        if (G.phase !== 'CARD_EXTREME' || !G.pendingCard) return;
+        const card = G.pendingCard.card;
+        G.pendingCard = null;
+        closeModal();
+        const res = K3.resolveExtremeCard(G, p.id, card.code, {
+          targetVal: payload.targetVal !== undefined ? payload.targetVal : null,
+          getNetWorthFn: (st, pid) => getNetWorthBreakdown(st, pid).total
+        });
+        if (!res.ok) return;
+
+        let loanDebt = null;
+        if (res.passedStart) {
+          const lt = K5.processLoanTickAtStart(G, p.id);
+          if (lt && lt.message) addLog(lt.message, lt.status === 'DEBT_REQUIRED' ? 'bad' : 'warn');
+          if (lt && lt.status === 'DEBT_REQUIRED') loanDebt = lt.debt;
+        }
+        if (res.message) addLog(res.message, res.cashDelta > 0 ? 'good' : 'warn');
+        if (res.toPeti) pulsePetiVault();
+        if (res.fifoResult && res.fifoResult.activatedEvent) {
+          addLog(`🌍 ACARA GLOBAL AKTIF (${p.name}): ${res.fifoResult.activatedEvent.icon} ${res.fifoResult.activatedEvent.title}!`, 'warn');
+        }
+        if (res.status === 'DEBT_REQUIRED') enterDebtPhase(res.debt, 'error');
+        else if (loanDebt) enterDebtPhase(loanDebt, 'error');
+        else if (res.endTurn || res.status === 'JAILED') advanceTurn('jail');
+        else {
+          setGameNote(res.message, res.status === 'MOVED_CAN_BUY' ? 'ok' : 'warn');
+          G.phase = res.nextPhase || 'END_TURN';
+          commitAndSync('extreme');
+          if (autoZoomEnabled) focusTile(p.pos, true);
+        }
+        return;
+      }
+
+      // 11) Kat. 4: Pilihan Zon Bencana (#36)
+      if (type === 'DISASTER_CHOICE') {
+        if (G.phase !== 'DISASTER_CHOICE') return;
+        closeModal();
+        const res = K4.resolveDisasterChoice(G, p.id, payload.choice);
+        if (!res.ok) return;
+        addLog(res.message, res.status === 'DEBT_REQUIRED' ? 'bad' : 'warn');
+        if (res.status === 'DEBT_REQUIRED') enterDebtPhase(res.debt, 'error');
+        else {
+          if (res.toPeti) pulsePetiVault();
+          setGameNote(res.message, 'warn');
+          G.phase = 'END_TURN';
+          commitAndSync('rent');
+        }
+        return;
+      }
+
+      // 12) Kat. 5: Teleport ETS (#15 <-> #55)
+      if (type === 'TELEPORT_ETS') {
+        if (G.phase !== 'SPECIAL_TELEPORT') return;
+        closeModal();
+        const res = K5.executeTeleportETS(G, p.id, Boolean(payload.accept));
+        if (!res.ok) return;
+        addLog(res.message, res.status === 'TELEPORTED' ? 'good' : 'info');
+        if (res.fifoResult && res.fifoResult.activatedEvent) {
+          addLog(`🌍 ACARA GLOBAL AKTIF (${p.name}): ${res.fifoResult.activatedEvent.icon} ${res.fifoResult.activatedEvent.title}!`, 'warn');
+        }
+        if (res.loanTickResult && res.loanTickResult.message) {
+          addLog(res.loanTickResult.message, res.status === 'DEBT_REQUIRED' ? 'bad' : 'warn');
+        }
+        if (res.status === 'DEBT_REQUIRED') enterDebtPhase(res.debt, 'error');
+        else if (res.endTurn) {
+          if (autoZoomEnabled) focusTile(p.pos, true);
+          advanceTurn('teleport');
+        } else {
+          G.phase = 'END_TURN';
+          commitAndSync('click');
+        }
+        return;
+      }
+
+      // 13) Kat. 5: Pasaran Gelap (#32)
+      if (type === 'BLACK_MARKET_BUY') {
+        if (G.phase !== 'SPECIAL_BLACK_MARKET') return;
+        closeModal();
+        const res = K5.buyBlackMarketItem(G, p.id, payload.itemCode, { targetTileIdx: payload.targetTileIdx });
+        if (!res.ok) return;
+        addLog(res.message, payload.itemCode === 'SKIP' ? 'info' : 'warn');
+        setGameNote(res.message, payload.itemCode === 'SKIP' ? 'info' : 'ok');
+        G.phase = 'END_TURN';
+        commitAndSync(payload.itemCode === 'SKIP' ? 'click' : 'extreme');
+        return;
+      }
+
+      // 14) Kat. 5: Kasino D12 (#46)
+      if (type === 'CASINO_PLAY') {
+        if (G.phase !== 'SPECIAL_CASINO') return;
+        closeModal();
+        const res = K5.playCasinoD12(G, p.id, payload);
+        if (!res.ok) return;
+        addLog(res.message, res.status === 'WON' ? 'good' : 'bad');
+        setGameNote(res.message, res.status === 'WON' ? 'ok' : 'danger');
+        if (res.toPeti) pulsePetiVault();
+        G.phase = 'END_TURN';
+        commitAndSync(res.status === 'WON' ? 'casinoWin' : 'casinoLose', {
+          icon: '🎰',
+          title: res.status === 'WON' ? `KASINO MENANG ${res.multiplier}×! (D12: ${res.roll})` : `KASINO KALAH (D12: ${res.roll})`,
+          sub: res.status === 'WON' ? `Terima +RM${fmt(res.received)}` : `RM${fmt(res.bet)} masuk Peti Jackpot`
+        });
+        return;
+      }
+      if (type === 'CASINO_SKIP') {
+        if (G.phase !== 'SPECIAL_CASINO') return;
+        closeModal();
+        addLog(`🎰 ${p.name} keluar selamat daripada Kasino D12.`, 'info');
+        G.phase = 'END_TURN';
+        commitAndSync('click');
+        return;
+      }
+
+      // 15) Kat. 5: Bursa Saham (#72)
+      if (type === 'STOCK_DIVIDEND') {
+        if (G.phase !== 'SPECIAL_STOCK_EXCHANGE') return;
+        closeModal();
+        const res = K5.claimStockDividend(G, p.id);
+        if (!res.ok) return;
+        addLog(res.message, 'good');
+        setGameNote(res.message, 'ok');
+        G.phase = 'END_TURN';
+        commitAndSync('cash');
+        return;
+      }
+      if (type === 'STOCK_LOAN') {
+        if (G.phase !== 'SPECIAL_STOCK_EXCHANGE') return;
+        closeModal();
+        const res = K5.takeEmergencyLoan(G, p.id, payload.packageId);
+        if (!res.ok) return;
+        addLog(res.message, 'warn');
+        setGameNote(res.message, 'warn');
+        G.phase = 'END_TURN';
+        commitAndSync('cash');
+        return;
+      }
+      if (type === 'STOCK_SKIP') {
+        if (G.phase !== 'SPECIAL_STOCK_EXCHANGE') return;
+        closeModal();
+        addLog(`📈 ${p.name} melangkau Bursa Saham.`, 'info');
+        G.phase = 'END_TURN';
+        commitAndSync('click');
+        return;
+      }
+
+      // 16) Tamat Giliran
+      if (type === 'END_TURN') {
+        if (G.phase !== 'END_TURN') return;
+        advanceTurn('turn');
+      }
+    } catch (err) {
+      isAnimating = false;
+      showGameBanner(`⚠️ Ralat dalaman: ${err.message}`, 'danger');
     }
   }
 
-  /** Animasi baling 2× D12 & langkah token satu per satu dengan sokongan #0 & #40. */
   async function executeRollAndMove(p) {
     isAnimating = true;
     G.hasRolledThisTurn = true;
@@ -2382,12 +2487,12 @@
       G.doubleStreak = 0;
     }
 
-    if (autoZoomEnabled) { focusTile(p.pos, true); await wait(180); }
+    if (autoZoomEnabled) { focusTile(p.pos, true); await wait(160); }
 
     const passNotes = [];
     let pendingLoanDebt = null;
     const tok = tokenElements[p.id];
-    const stepDelay = total > 16 ? 78 : 112;
+    const stepDelay = total > 16 ? 76 : 110;
 
     for (let s = 0; s < total; s++) {
       const isFinal = s === total - 1;
@@ -2401,9 +2506,7 @@
           AUD.playSfx('cash');
         }
         const fifo = K3.advancePlayerAtStart(G, p);
-        if (fifo.ok && fifo.endedEvent) {
-          addLog(`⏱️ Acara Global ${fifo.endedEvent.icon} ${fifo.endedEvent.title} tamat untuk ${p.name}.`, 'info');
-        }
+        if (fifo.ok && fifo.endedEvent) addLog(`⏱️ Acara Global ${fifo.endedEvent.icon} ${fifo.endedEvent.title} tamat untuk ${p.name}.`, 'info');
         if (fifo.ok && fifo.activatedEvent) {
           addLog(`🌍 ACARA GLOBAL AKTIF (${p.name}): ${fifo.activatedEvent.icon} ${fifo.activatedEvent.title}!`, 'warn');
           passNotes.push(`${fifo.activatedEvent.icon} ${fifo.activatedEvent.short}`);
@@ -2437,20 +2540,13 @@
     lastHighlightedTile = p.pos;
     isAnimating = false;
 
-    // Jika pinjaman bank matang di #0 tadi & tunai kurang, wajib selesai hutang dahulu
-    if (pendingLoanDebt) {
-      enterDebtPhase(pendingLoanDebt, 'error');
-      return;
-    }
-
+    if (pendingLoanDebt) { enterDebtPhase(pendingLoanDebt, 'error'); return; }
     resolveTileLanding(p, TILES[p.pos], isDouble, passNotes);
   }
 
-  /** Penghala pendaratan rasmi yang menyatukan Kat. 1, 2, 3, 4 & 5. */
   function resolveTileLanding(p, tile, isDouble, passNotes) {
     const suffix = passNotes.length ? ` • ${passNotes.join(' | ')}` : '';
 
-    // 1) Balingan Double bebas sepenuhnya (beli, sewa, kad, cukai, khas)
     if (isDouble) {
       addLog(`🎲 ${p.name} dapat DOUBLE (${G.lastDice[0]}+${G.lastDice[1]}) di ${tile.name} — bebas urusan, baling semula!`, 'info');
       setGameNote(`🎲 DOUBLE #${G.doubleStreak}! ${tile.name} bebas urusan. Sila baling semula sehingga nombor berbeza.`, 'ok');
@@ -2459,16 +2555,15 @@
       return;
     }
 
-    // 2) Pusingan 1 bebas sepenuhnya
     if (p.round < 2) {
       addLog(`🛡️ ${p.name} (P1) berhenti di ${tile.name} (#${tile.idx}) — Pusingan 1 bebas beli, sewa, kad & cukai.`, 'info');
-      setGameNote(`🛡️ Pusingan 1 bebas urusan sehingga melepasi petak #0 MULA.`, 'ok');
+      setGameNote('🛡️ Pusingan 1 bebas urusan sehingga melepasi petak #0 MULA.', 'ok');
       G.phase = 'END_TURN';
       commitAndSync('click', { icon: '🛡️', title: `${p.name} di ${tile.name} (P1)`, sub: `Bebas urusan pada Pusingan 1${suffix}` });
       return;
     }
 
-    // 3) KATEGORI 3: Kad Keputusan (?) & Risiko Extreme (⚡)
+    // Kategori 3: Kad Keputusan & Risiko Extreme
     const cardGate = K3.canTriggerCardTile(p, tile.idx, { isDouble: false });
     if (cardGate.trigger) {
       if (cardGate.deckType === 'decision') {
@@ -2476,7 +2571,7 @@
         G.pendingCard = { deck: 'decision', card };
         G.phase = 'CARD_DECISION';
         addLog(`❓ ${p.name} mencabut Kad Keputusan #${card.id}: "${card.text}"`, 'info');
-        commitAndSync('card', { icon: '❓', title: `Kad Keputusan #${card.id}`, sub: `${p.name} mencabut Dek 1${suffix}` });
+        commitAndSync('card', { icon: '❓', title: `Kad Keputusan #${card.id}`, sub: `Dek 1 (2×)${suffix}` });
       } else {
         const card = K3.drawExtremeCard(G);
         G.pendingCard = { deck: 'extreme', card };
@@ -2487,7 +2582,7 @@
       return;
     }
 
-    // 4) KATEGORI 4: Cukai, Perangkap & #60 Ke Penjara
+    // Kategori 4: Cukai, Perangkap & #60 Ke Penjara
     if (K4.isKat4ActionTile(tile.idx)) {
       const k4Res = K4.resolveKat4Landing(G, p.id, tile.idx, { isDouble: false });
       if (k4Res.message) addLog(k4Res.message, k4Res.status === 'EXEMPT' ? 'good' : 'bad');
@@ -2508,11 +2603,10 @@
       return;
     }
 
-    // 5) KATEGORI 5: 6 Tapak Khas Interaktif (#15, #32, #46, #55, #63, #72)
+    // Kategori 5: 6 Tapak Khas Interaktif
     if (K5.isSpecialTile(tile.idx)) {
       const k5Res = K5.resolveSpecialLanding(G, p.id, tile.idx, { isDouble: false });
       if (tile.idx === 63) {
-        // Jackpot VIP terus dilaksana (sapu baki sebenar Peti; RM0 jika kosong)
         addLog(k5Res.message, k5Res.received > 0 ? 'good' : 'info');
         setGameNote(k5Res.message, k5Res.received > 0 ? 'ok' : 'warn');
         G.phase = 'END_TURN';
@@ -2531,7 +2625,7 @@
       }
     }
 
-    // 6) KATEGORI 1 & 2: Tanah, Hab Pengangkutan, Ladang & Utiliti Moden
+    // Kategori 1 & 2: Tanah, Hab Pengangkutan, Ladang & Utiliti
     if (isOwnable(tile)) {
       const st = G.props[tile.idx];
       if (st.owner === null) {
@@ -2541,7 +2635,6 @@
         commitAndSync('click', { icon: tile.icon || '🏙️', title: tile.name, sub: `Tersedia: RM${fmt(tile.price)}${suffix}` });
         return;
       }
-
       if (st.owner === p.id) {
         if (tile.type === 'land') {
           const check = K1.canBuildOrUpgrade(G, p.id, tile.idx);
@@ -2561,7 +2654,6 @@
         return;
       }
 
-      // Tapak milik lawan → Kira sewa melalui Kat. 1 atau Kat. 2
       const rent = tile.type === 'land'
         ? K1.calculateLandRent(G, tile.idx, p.id, { isDouble: false })
         : K2.calculateAssetRent(G, tile.idx, p.id, { isDouble: false });
@@ -2574,13 +2666,7 @@
         return;
       }
 
-      G.pendingRent = {
-        tileIdx: tile.idx,
-        payerId: p.id,
-        ownerId: rent.ownerId,
-        amount: rent.amount,
-        reason: rent.reason
-      };
+      G.pendingRent = { tileIdx: tile.idx, payerId: p.id, ownerId: rent.ownerId, amount: rent.amount, reason: rent.reason };
       G.phase = 'PAY_RENT';
       addLog(`🧾 ${p.name} dikenakan Bil Sewa RM${fmt(rent.amount)} di ${tile.name} (${rent.reason}).`, 'bad');
       setGameNote(`🧾 Bil Sewa RM${fmt(rent.amount)} kepada ${G.players[rent.ownerId].name}!`, 'danger');
@@ -2588,7 +2674,6 @@
       return;
     }
 
-    // 7) Petak sudut/lain (#0, #20 Melawat, #40)
     addLog(`📍 ${p.name} berhenti di ${tile.name} (#${tile.idx}).`, 'info');
     G.phase = 'END_TURN';
     commitAndSync('click', { icon: tile.icon || '📍', title: `${p.name} di ${tile.name}`, sub: `Giliran selesai${suffix}` });
@@ -2615,7 +2700,6 @@
     if (G.lastBanner && G.lastBanner.msg) showGameBanner(G.lastBanner.msg, G.lastBanner.type || 'info');
     updateTokenPositions();
 
-    // Auto-kemas kini atau tutup modal apabila state berubah (penting untuk Online Guest)
     const modalOpen = !document.getElementById('modalBg').classList.contains('hidden');
     if (modalOpen) {
       if (activeModalKind === 'manage') openManageAssetsModal();
@@ -2624,7 +2708,6 @@
     }
   }
 
-  /** Kemas kini bar warna pemilik, ikon rumah/hotel, status GADAI & BEKU pada semua 80 petak. */
   function renderBoardVisuals() {
     Object.entries(G.props).forEach(([idxStr, st]) => {
       const idx = Number(idxStr);
@@ -2633,21 +2716,13 @@
       const barEl = document.getElementById(`bar_${idx}`);
 
       if (ownEl) {
-        ownEl.style.background = st.owner !== null && G.players[st.owner]
-          ? G.players[st.owner].color
-          : 'transparent';
+        ownEl.style.background = st.owner !== null && G.players[st.owner] ? G.players[st.owner].color : 'transparent';
       }
-
       if (barEl) {
-        if (st.hotel) {
-          barEl.innerHTML = '<span class="pip-hotel" title="Hotel"></span>';
-        } else if (st.houses > 0) {
-          barEl.innerHTML = '<span class="pip-house" title="Rumah"></span>'.repeat(st.houses);
-        } else {
-          barEl.innerHTML = '';
-        }
+        if (st.hotel) barEl.innerHTML = '<span class="bld-badge bld-hotel">🏨 HOTEL</span>';
+        else if (st.houses > 0) barEl.innerHTML = `<span class="bld-badge bld-house">🏠×${st.houses}</span>`;
+        else barEl.innerHTML = '';
       }
-
       if (el) {
         el.classList.toggle('mortgaged', Boolean(st.mortgaged));
         el.classList.toggle('frozen', (st.frozenRounds || 0) > 0);
@@ -2655,42 +2730,32 @@
     });
   }
 
-  /** Kemas kini Peti Tabung Jackpot, Dadu D12, giliran semasa & stok Rumah/Hotel di tengah papan. */
   function renderCenterHUD() {
     const p = curPlayer();
-    const petiEl = document.getElementById('petiAmount');
-    if (petiEl) petiEl.textContent = `RM${fmt(G.petiJackpot || 0)}`;
-
-    const hEl = document.getElementById('stockHouses');
-    const htEl = document.getElementById('stockHotels');
-    if (hEl) hEl.textContent = `🏠 Stok Rumah: ${G.bankHouses} / ${K1.CONFIG.BANK_MAX_HOUSES}`;
-    if (htEl) htEl.textContent = `🏨 Stok Hotel: ${G.bankHotels} / ${K1.CONFIG.BANK_MAX_HOTELS}`;
+    document.getElementById('petiAmount').textContent = `RM${fmt(G.petiJackpot || 0)}`;
+    document.getElementById('stockHouses').textContent = `🏠 Stok Rumah: ${G.bankHouses} / ${K1.CONFIG.BANK_MAX_HOUSES}`;
+    document.getElementById('stockHotels').textContent = `🏨 Stok Hotel: ${G.bankHotels} / ${K1.CONFIG.BANK_MAX_HOTELS}`;
 
     if (!isAnimating && Array.isArray(G.lastDice)) {
-      const d1 = document.getElementById('die1');
-      const d2 = document.getElementById('die2');
-      if (d1) d1.textContent = G.lastDice[0];
-      if (d2) d2.textContent = G.lastDice[1];
+      document.getElementById('die1').textContent = G.lastDice[0];
+      document.getElementById('die2').textContent = G.lastDice[1];
     }
 
     const turnEl = document.getElementById('arenaTurn');
     const subEl = document.getElementById('arenaSub');
-    if (turnEl && subEl) {
-      if (G.phase === 'GAME_OVER' && G.winnerId !== null) {
-        const w = G.players[G.winnerId];
-        turnEl.textContent = `👑 JUARA: ${w ? w.name : '-'}`;
-        subEl.textContent = 'Permainan Tamat • Tahniah kepada pemenang!';
-      } else if (p) {
-        turnEl.textContent = `Giliran: ${p.name} (P${p.round})`;
-        subEl.textContent = `Lokasi: #${p.pos} ${TILES[p.pos].name} • Tunai: RM${fmt(p.cash)}`;
-      }
+    if (G.phase === 'GAME_OVER' && G.winnerId !== null) {
+      const w = G.players[G.winnerId];
+      turnEl.textContent = `👑 JUARA: ${w ? w.name : '-'}`;
+      subEl.textContent = 'Permainan Tamat • Tahniah kepada pemenang!';
+    } else if (p) {
+      turnEl.textContent = `Giliran: ${p.name} (P${p.round})`;
+      subEl.textContent = `Lokasi: #${p.pos} ${TILES[p.pos].name} • Tunai: RM${fmt(p.cash)}`;
     }
   }
 
   function renderPlayersSidebar() {
     const wrap = document.getElementById('playersList');
-    const alive = activePlayers();
-    document.getElementById('playerCountLabel').textContent = `${alive.length}/${G.players.length} Aktif`;
+    document.getElementById('playerCountLabel').textContent = `${activePlayers().length}/${G.players.length} Aktif`;
     wrap.innerHTML = '';
 
     const sess = NET.getSession();
@@ -2698,23 +2763,23 @@
       const nw = getNetWorthBreakdown(G, i);
       const badge = K3.getPlayerGlobalBadge(p);
       const row = document.createElement('div');
-      row.className = `player-row ${i === G.turnIdx && G.phase !== 'GAME_OVER' ? 'active' : ''} ${p.bankrupt ? 'bankrupt' : ''}`;
+      row.className = `p-box ${i === G.turnIdx && G.phase !== 'GAME_OVER' ? 'active' : ''} ${p.bankrupt ? 'bankrupt' : ''}`;
       row.onclick = () => openPlayerInspectModal(i);
       row.innerHTML = `
         <div class="p-badge" style="background:${p.color};">${p.short}</div>
         <div class="p-meta">
           <div class="p-top">
             <span>${esc(p.name)}</span>
-            <span class="tag tag-rnd">P${p.round}</span>
-            ${sess.mode === 'online' && sess.myPlayerId === i ? '<span class="tag tag-rnd">ANDA</span>' : ''}
-            ${i === G.turnIdx && !p.bankrupt ? '<span class="tag tag-turn">GILIRAN</span>' : ''}
-            ${p.inJail ? '<span class="tag tag-jail">PENJARA</span>' : ''}
-            ${p.bankrupt ? '<span class="tag tag-jail">BANKRAP</span>' : ''}
-            ${p.skipTurns > 0 ? `<span class="tag tag-skip">⏭️ SKIP×${p.skipTurns}</span>` : ''}
-            ${p.loan ? `<span class="tag tag-loan">🏦 -RM${fmt(p.loan.amountOwed)} (${p.loan.roundsLeft}P)</span>` : ''}
-            ${badge.badgeText ? `<span class="tag tag-evt">${badge.badgeText}</span>` : ''}
-            ${p.cards.rentShield > 0 ? `<span class="tag tag-inv">🛡️×${p.cards.rentShield}</span>` : ''}
-            ${p.cards.jailFree > 0 ? `<span class="tag tag-inv">🗝️×${p.cards.jailFree}</span>` : ''}
+            <span class="badge badge-lap">P${p.round}</span>
+            ${sess.mode === 'online' && sess.myPlayerId === i ? '<span class="badge badge-me">ANDA</span>' : ''}
+            ${i === G.turnIdx && !p.bankrupt ? '<span class="badge badge-turn">GILIRAN</span>' : ''}
+            ${p.inJail ? '<span class="badge badge-jail">PENJARA</span>' : ''}
+            ${p.bankrupt ? '<span class="badge badge-jail">BANKRAP</span>' : ''}
+            ${p.skipTurns > 0 ? `<span class="badge badge-jail">⏭️ SKIP×${p.skipTurns}</span>` : ''}
+            ${p.loan ? `<span class="badge badge-loan">🏦 -RM${fmt(p.loan.amountOwed)} (${p.loan.roundsLeft}P)</span>` : ''}
+            ${badge.badgeText ? `<span class="badge badge-evt">${badge.badgeText}</span>` : ''}
+            ${p.cards.rentShield > 0 ? `<span class="badge badge-inv">🛡️×${p.cards.rentShield}</span>` : ''}
+            ${p.cards.jailFree > 0 ? `<span class="badge badge-inv">🗝️×${p.cards.jailFree}</span>` : ''}
           </div>
           <div class="p-money">
             <span class="p-cash">RM${fmt(p.cash)}</span>
@@ -2734,21 +2799,12 @@
     const myCtrl = canLocalControlTurn();
 
     const labels = {
-      ROLL: 'BALING DADU',
-      JAIL: 'DALAM PENJARA',
-      BUY_DECISION: 'BELI ASET',
-      PAY_RENT: 'BIL SEWA',
-      BUILD_OWN: 'BINA ASET',
-      CARD_DECISION: 'KAD KEPUTUSAN',
-      CARD_EXTREME: 'RISIKO EXTREME',
-      DISASTER_CHOICE: 'ZON BENCANA',
-      SPECIAL_TELEPORT: 'TELEPORT ETS',
-      SPECIAL_BLACK_MARKET: 'PASARAN GELAP',
-      SPECIAL_CASINO: 'KASINO D12',
-      SPECIAL_STOCK_EXCHANGE: 'BURSA SAHAM',
-      DEBT: 'SELESAI HUTANG',
-      END_TURN: 'TAMAT GILIRAN',
-      GAME_OVER: 'TAMAT'
+      ROLL: 'BALING DADU', JAIL: 'DALAM PENJARA', BUY_DECISION: 'BELI ASET',
+      PAY_RENT: 'BIL SEWA', BUILD_OWN: 'BINA ASET', CARD_DECISION: 'KAD KEPUTUSAN',
+      CARD_EXTREME: 'RISIKO EXTREME', DISASTER_CHOICE: 'ZON BENCANA',
+      SPECIAL_TELEPORT: 'TELEPORT ETS', SPECIAL_BLACK_MARKET: 'PASARAN GELAP',
+      SPECIAL_CASINO: 'KASINO D12', SPECIAL_STOCK_EXCHANGE: 'BURSA SAHAM',
+      DEBT: 'SELESAI HUTANG', END_TURN: 'TAMAT GILIRAN', GAME_OVER: 'TAMAT'
     };
     pill.textContent = G.pendingBarter ? 'RUNDINGAN BARTER' : (labels[G.phase] || G.phase);
 
@@ -2834,11 +2890,9 @@
   }
 
   function renderLogs() {
-    const box = document.getElementById('logBox');
-    box.innerHTML = G.logs.map((l) => `<div class="log-line ${l.cls || 'info'}">${esc(l.msg)}</div>`).join('');
+    document.getElementById('logBox').innerHTML = G.logs.map((l) => `<div class="log-item ${l.cls || 'info'}">${esc(l.msg)}</div>`).join('');
   }
 
-  /** Buka popup interaktif secara automatik apabila tiba giliran pemain tempatan. */
   function autoOpenInteractiveModalIfNeeded() {
     if (!G) return;
     if (G.pendingBarter) {
@@ -2866,7 +2920,7 @@
   window.act = function (type, payload = {}) { dispatch(type, payload); };
 
   // =========================================================================
-  // 9. SEMUA MODAL INTERAKTIF (KAT. 1–5, BARTER, URUS ASET, BANCIAN, GERAN)
+  // 9. MODAL KLASIK SAIDINA & EXTREME (GERAN, SEWA, BINA, KAD, KHAS, BARTER)
   // =========================================================================
   function openModal({ bannerBg = 'linear-gradient(135deg,#1e293b,#0f172a)', icon = '📌', title = '', sub = '', bodyHtml = '', footerHtml = '', closable = true, kind = 'generic' }) {
     modalClosable = closable;
@@ -2882,6 +2936,7 @@
     `;
     document.getElementById('modalBg').classList.remove('hidden');
   }
+
   window.closeModal = function () {
     activeModalKind = null;
     document.getElementById('modalBg').classList.add('hidden');
@@ -2890,63 +2945,79 @@
     if (e.target === e.currentTarget && modalClosable) window.closeModal();
   };
 
-  // --- A. SURAT HAKMILIK / INFO PETAK (KLIK MANA-MANA PETAK PAPAN) ---
+  // --- A. SURAT HAKMILIK KLASIK (DEED CARD) ---
   window.openTileDeedModal = function (idx) {
     const t = TILES[idx];
     if (!t) return;
-
     const st = G && G.props ? G.props[idx] : null;
     const owner = st && st.owner !== null && G.players[st.owner] ? G.players[st.owner] : null;
-    let bodyHtml = '';
-    let bannerBg = 'linear-gradient(135deg, #1e293b, #0f172a)';
 
     if (t.type === 'land') {
-      bannerBg = `linear-gradient(135deg, ${t.color}, #0f172a)`;
       const statusTxt = !owner
         ? 'Milik Bank (Kosong)'
         : `${esc(owner.name)} • ${st.mortgaged ? '🔴 GADAI' : (st.hotel ? '🏨 Hotel' : (st.houses > 0 ? `🏠×${st.houses}` : 'Aktif'))}${st.frozenRounds > 0 ? ` • 🧊(${st.frozenRounds}P)` : ''}`;
-      const landRentTxt = t.landRent.map((r, i) => `${i + 1} Tapak: RM${fmt(r)}`).join(' • ');
-      const houseRentTxt = t.houseRent.map((r, i) => `🏠×${i + 1}: RM${fmt(r)}`).join('<br>');
+      const landRows = t.landRent.map((r, i) => `<div class="deed-row"><span>Sewa Tanah (${i + 1} Tapak)</span><strong>RM${fmt(r)}</strong></div>`).join('');
+      const houseRows = t.houseRent.map((r, i) => `<div class="deed-row"><span>Dengan ${i + 1} Rumah</span><strong>RM${fmt(r)}</strong></div>`).join('');
 
-      bodyHtml = `
-        <div class="stat-row"><span>Status Hakmilik</span><strong style="color:#fde047;">${statusTxt}</strong></div>
-        <div class="stat-row"><span>Harga Beli</span><strong>RM${fmt(t.price)}</strong></div>
-        <div class="stat-row"><span>Gadaian (50%) / Tebus (+20%)</span><strong>RM${fmt(t.mortgage)} / RM${fmt(t.redeemCost)}</strong></div>
-        <div class="stat-row"><span>Harga 1 Rumah / Hotel</span><strong>RM${fmt(t.buildCost)} (Jual 50%: RM${fmt(t.sellBuildingPrice)})</strong></div>
-        <div class="desc-box">
-          <strong>Sewa Tanah Kosong:</strong><br>${landRentTxt}<br><br>
-          <strong>Sewa Bangunan:</strong><br>${houseRentTxt}<br>
-          <strong style="color:#86efac;">🏨 Hotel: RM${fmt(t.hotelRent)}</strong>
-        </div>
-      `;
-    } else if (isOwnable(t)) {
-      bannerBg = `linear-gradient(135deg, ${t.color || '#0284c7'}, #0f172a)`;
+      openModal({
+        bannerBg: `linear-gradient(135deg, ${t.color}, #0f172a)`,
+        icon: '📜',
+        title: `SURAT HAKMILIK — #${t.idx}`,
+        sub: `${t.group} • ${t.road || ''}`,
+        bodyHtml: `
+          <div class="deed-card">
+            <div class="deed-banner" style="background:${t.color};">${esc(t.name)}<small>HARGA BELI: RM${fmt(t.price)}</small></div>
+            <div class="deed-body">
+              <div class="deed-row"><span>Pemilik Semasa</span><strong>${statusTxt}</strong></div>
+              ${landRows}
+              ${houseRows}
+              <div class="deed-row"><span><strong>🏨 Dengan 1 Hotel</strong></span><strong style="color:#b91c1c;">RM${fmt(t.hotelRent)}</strong></div>
+              <div class="deed-row"><span>Harga 1 Rumah / Hotel</span><strong>RM${fmt(t.buildCost)} (Jual 50%: RM${fmt(t.sellBuildingPrice)})</strong></div>
+            </div>
+            <div class="deed-foot"><span>Gadai: RM${fmt(t.mortgage)}</span><span>Tebus (+20%): RM${fmt(t.redeemCost)}</span></div>
+          </div>
+        `,
+        footerHtml: `<button class="btn btn-sec" onclick="closeModal()">Tutup</button>`
+      });
+      return;
+    }
+
+    if (isOwnable(t)) {
       const statusTxt = !owner
         ? 'Milik Bank (Kosong)'
         : `${esc(owner.name)} • ${st.mortgaged ? '🔴 GADAI' : 'Aktif'}${st.frozenRounds > 0 ? ` • 🧊(${st.frozenRounds}P)` : ''}`;
-      const tiersHtml = (t.rentTable || []).map((r, i) => `Miliki ${i + 1} ${t.group}: <strong>RM${fmt(r)}</strong>`).join('<br>');
-
-      bodyHtml = `
-        <div class="stat-row"><span>Status Hakmilik</span><strong style="color:#fde047;">${statusTxt}</strong></div>
-        <div class="stat-row"><span>Harga Beli</span><strong>RM${fmt(t.price)}</strong></div>
-        <div class="stat-row"><span>Gadaian (50%) / Tebus (+20%)</span><strong>RM${fmt(t.mortgage)} / RM${fmt(t.redeemCost)}</strong></div>
-        <div class="desc-box"><strong>Jadual Sewa Bertingkat:</strong><br>${tiersHtml}</div>
-      `;
-    } else {
-      bodyHtml = `<div class="desc-box">${esc(t.desc || 'Petak papan SAIDINA EXTREME 20×20.')}</div>`;
+      const tierRows = (t.rentTable || []).map((r, i) => `<div class="deed-row"><span>Miliki ${i + 1} ${t.group}</span><strong>RM${fmt(r)}</strong></div>`).join('');
+      openModal({
+        bannerBg: `linear-gradient(135deg, ${t.color || '#0284c7'}, #0f172a)`,
+        icon: t.icon || '📜',
+        title: `SURAT HAKMILIK — #${t.idx}`,
+        sub: t.group,
+        bodyHtml: `
+          <div class="deed-card">
+            <div class="deed-banner" style="background:${t.color || '#0284c7'};">${t.icon || ''} ${esc(t.name)}<small>HARGA BELI: RM${fmt(t.price)}</small></div>
+            <div class="deed-body">
+              <div class="deed-row"><span>Pemilik Semasa</span><strong>${statusTxt}</strong></div>
+              ${tierRows}
+            </div>
+            <div class="deed-foot"><span>Gadai: RM${fmt(t.mortgage)}</span><span>Tebus (+20%): RM${fmt(t.redeemCost)}</span></div>
+          </div>
+        `,
+        footerHtml: `<button class="btn btn-sec" onclick="closeModal()">Tutup</button>`
+      });
+      return;
     }
 
     openModal({
-      bannerBg,
-      icon: t.icon || '🏙️',
+      bannerBg: 'linear-gradient(135deg, #1e293b, #0f172a)',
+      icon: t.icon || '📍',
       title: `#${t.idx} ${t.name}`,
       sub: t.group || 'Petak Papan 20×20',
-      bodyHtml,
+      bodyHtml: `<div class="desc-box">${esc(t.desc)}</div>`,
       footerHtml: `<button class="btn btn-sec" onclick="closeModal()">Tutup</button>`
     });
   };
 
-  // --- B. POPUP BIL SEWA (TERMASUK E06 PAS VIP KALIS SEWA) ---
+  // --- B. POPUP BIL SEWA KLASIK (TERMASUK E06) ---
   window.openRentModal = function () {
     const r = G && G.pendingRent;
     if (!r) return;
@@ -2964,10 +3035,15 @@
       closable: false,
       kind: 'rent',
       bodyHtml: `
-        <div class="stat-row"><span>Penyewa</span><strong>${esc(payer.name)}</strong></div>
-        <div class="stat-row"><span>Pemilik</span><strong style="color:#86efac;">${esc(owner.name)}</strong></div>
-        <div class="stat-row"><span>Kadar Sewa</span><strong>${esc(r.reason)}</strong></div>
-        <div class="stat-row"><span>Jumlah Bayaran</span><strong style="color:#f87171; font-size:1.1rem;">RM${fmt(r.amount)}</strong></div>
+        <div class="rent-box">
+          <div class="rent-amount">RM${fmt(r.amount)}</div>
+          <div class="rent-reason">${esc(r.reason)}</div>
+          <div class="rent-parties">
+            <div><small style="color:var(--muted); display:block;">PENYEWA</small><strong>${esc(payer.name)}</strong></div>
+            <div style="font-size:1.2rem; color:#fde047;">➔</div>
+            <div><small style="color:var(--muted); display:block;">PEMILIK</small><strong style="color:#86efac;">${esc(owner.name)}</strong></div>
+          </div>
+        </div>
         <div class="stat-row"><span>Baki Tunai Anda</span><strong style="color:${enough ? '#86efac' : '#f87171'};">RM${fmt(payer.cash)}</strong></div>
         ${hasShield ? `<div class="desc-box" style="border-color:var(--gold); color:#fef08a;">🛡️ Anda memiliki <strong>${payer.cards.rentShield}× Pas VIP Kalis Sewa (E06)</strong>! Boleh batalkan 100% sewa sekarang.</div>` : ''}
       `,
@@ -3010,25 +3086,26 @@
 
     if (check.canHouse) {
       selectedBuildQty = 1;
-      renderBuildQtyModal(tileIdx, check.maxQty, check.unitCost, mod);
+      renderBuildQtyModal(tileIdx, check.maxQty, check.unitCost);
     }
   };
 
-  window.selectBuildQty = function (tileIdx, maxQty, unitCost, mod, q) {
+  window.selectBuildQty = function (tileIdx, maxQty, unitCost, q) {
     selectedBuildQty = q;
-    renderBuildQtyModal(tileIdx, maxQty, unitCost, mod);
+    renderBuildQtyModal(tileIdx, maxQty, unitCost);
   };
 
-  function renderBuildQtyModal(tileIdx, maxQty, unitCost, mod) {
+  function renderBuildQtyModal(tileIdx, maxQty, unitCost) {
     const p = curPlayer();
     const tile = TILES[tileIdx];
     const st = G.props[tileIdx];
+    const mod = p.activeGlobalEvent === 'E17' ? ' • 📉 -50%' : (p.activeGlobalEvent === 'E20' ? ' • 🧱 +50%' : '');
     const cost = selectedBuildQty * unitCost;
     const newCnt = st.houses + selectedBuildQty;
 
     let btns = '';
     for (let q = 1; q <= 4; q++) {
-      btns += `<button class="qty-btn ${q === selectedBuildQty ? 'selected' : ''}" ${q > maxQty ? 'disabled' : ''} onclick="selectBuildQty(${tileIdx}, ${maxQty}, ${unitCost}, '${mod}', ${q})">🏠 ×${q}<br><small>RM${fmt(q * unitCost)}</small></button>`;
+      btns += `<button class="qty-btn ${q === selectedBuildQty ? 'selected' : ''}" ${q > maxQty ? 'disabled' : ''} onclick="selectBuildQty(${tileIdx}, ${maxQty}, ${unitCost}, ${q})">🏠 ×${q}<br><small>RM${fmt(q * unitCost)}</small></button>`;
     }
 
     openModal({
@@ -3050,7 +3127,7 @@
     });
   }
 
-  // --- D. KATEGORI 3 — KAD KEPUTUSAN (DEK 1) & RISIKO EXTREME (DEK 2) ---
+  // --- D. KATEGORI 3: KAD KEPUTUSAN (DEK 1) & RISIKO EXTREME (DEK 2) ---
   window.openCurrentCardModal = function () {
     if (!G || !G.pendingCard) return;
     const p = curPlayer();
@@ -3063,13 +3140,12 @@
         title: `KAD KEPUTUSAN #${card.id}`,
         sub: `Dek 1 (Nilai 2×) • ${p.name}`,
         closable: false,
-        bodyHtml: `<div class="card-box"><div class="cb-code">DEK 1 • KEPUTUSAN #${card.id}</div><div class="cb-title">${esc(card.text)}</div></div>`,
+        bodyHtml: `<div class="dec-card"><div class="dec-head">KAD KEPUTUSAN #${card.id}</div><div class="dec-ms">${esc(card.text)}</div></div>`,
         footerHtml: `<button class="btn btn-gold" onclick="window.act('EXEC_DECISION_CARD')">✅ Jalankan Kesan Kad</button>`
       });
       return;
     }
 
-    // Dek 2: Risiko Extreme (E01–E20) — semak sasaran melalui K3.getEligibleTargetsForExtreme
     const eligible = K3.getEligibleTargetsForExtreme(G, p.id, card.code);
     let extraHtml = '';
     let footerHtml = `<button class="btn btn-gold" onclick="window.act('EXEC_EXTREME_CARD')">⚡ Jalankan Kesan ${card.code}</button>`;
@@ -3112,10 +3188,10 @@
       sub: `${card.cat} • ${p.name}`,
       closable: false,
       bodyHtml: `
-        <div class="card-box extreme">
-          <div class="cb-code">${card.code} • ${card.cat}</div>
-          <div class="cb-title">${card.icon} ${esc(card.title)}</div>
-          <div class="cb-desc">${esc(card.text)}</div>
+        <div class="extreme-card">
+          <div class="ec-code">${card.code} • ${card.cat}</div>
+          <div class="ec-title">${card.icon} ${esc(card.title)}</div>
+          <div class="ec-desc">${esc(card.text)}</div>
         </div>
         ${extraHtml}
       `,
@@ -3123,7 +3199,7 @@
     });
   };
 
-  // --- E. KATEGORI 4 — #36 ZON BENCANA ---
+  // --- E. KATEGORI 4: #36 ZON BENCANA ---
   window.openDisasterModal = function () {
     const p = curPlayer();
     const cost = K4.CONFIG.DISASTER_REPAIR_COST;
@@ -3144,7 +3220,7 @@
     });
   };
 
-  // --- F. KATEGORI 5 — #15 / #55 TELEPORT ETS ---
+  // --- F. KATEGORI 5: TELEPORT ETS (#15 / #55) ---
   window.openTeleportModal = function () {
     const p = curPlayer();
     const info = K5.resolveSpecialLanding(G, p.id, p.pos, { isDouble: false });
@@ -3152,7 +3228,7 @@
     openModal({
       bannerBg: 'linear-gradient(135deg, #0284c7, #0f172a)',
       icon: '🚄',
-      title: `${TILES[p.pos].name}`,
+      title: TILES[p.pos].name,
       sub: `Lompat ETS Ekspres ke Petak #${o.toIdx} • Tiket RM${fmt(o.ticketPrice)}`,
       closable: false,
       bodyHtml: `
@@ -3160,7 +3236,7 @@
         <div class="stat-row"><span>Harga Tiket (→ Bank)</span><strong style="color:#f87171;">RM${fmt(o.ticketPrice)}</strong></div>
         <div class="stat-row"><span>Gaji Melintasi #${o.crossesTile}</span><strong style="color:#86efac;">+RM${fmt(o.expectedSalary)}</strong></div>
         <div class="stat-row"><span>Untung Tunai Bersih</span><strong style="color:#fde047;">+RM${fmt(o.expectedNetGain)}</strong></div>
-        <div class="desc-box">📌 Sebaik tiba di stesen #${o.toIdx}, giliran anda terus tamat${o.crossesTile === 0 ? ' (serta mengemas kini Baris Gilir FIFO Global & Pinjaman Bank)' : ''}.</div>
+        <div class="desc-box">📌 Sebaik tiba di stesen #${o.toIdx}, giliran anda terus tamat${o.crossesTile === 0 ? ' (serta mengemas kini Baris Gilir FIFO & Pinjaman Bank)' : ''}.</div>
       `,
       footerHtml: `
         <button class="btn btn-gold" onclick="window.act('TELEPORT_ETS', {accept:true})" ${o.canAfford ? '' : 'disabled'}>🚄 Beli Tiket &amp; Lompat</button>
@@ -3169,7 +3245,7 @@
     });
   };
 
-  // --- G. KATEGORI 5 — #32 PASARAN GELAP ---
+  // --- G. KATEGORI 5: PASARAN GELAP (#32) ---
   window.openBlackMarketModal = function () {
     const p = curPlayer();
     const catalog = K5.getBlackMarketCatalog(G, p.id);
@@ -3231,7 +3307,7 @@
     });
   };
 
-  // --- H. KATEGORI 5 — #46 KASINO D12 ---
+  // --- H. KATEGORI 5: KASINO D12 (#46) ---
   window.openCasinoModal = function () {
     const p = curPlayer();
     if (p.cash < casinoSel.bet) casinoSel.bet = 500;
@@ -3241,8 +3317,8 @@
 
     const choiceBtns = casinoSel.mode === 'classic'
       ? `
-        <button class="qty-btn ${casinoSel.choice === 'even' ? 'selected' : ''}" onclick="setCasinoSel('choice','even')">GENAP (2,4..12)</button>
-        <button class="qty-btn ${casinoSel.choice === 'odd' ? 'selected' : ''}" onclick="setCasinoSel('choice','odd')">GANJIL (1,3..11)</button>
+        <button class="qty-btn ${casinoSel.choice === 'even' ? 'selected' : ''}" onclick="setCasinoSel('choice','even')">GENAP (2..12)</button>
+        <button class="qty-btn ${casinoSel.choice === 'odd' ? 'selected' : ''}" onclick="setCasinoSel('choice','odd')">GANJIL (1..11)</button>
       `
       : `
         <button class="qty-btn ${casinoSel.choice === 'low' ? 'selected' : ''}" onclick="setCasinoSel('choice','low')">Zon 1–4</button>
@@ -3250,7 +3326,6 @@
         <button class="qty-btn ${casinoSel.choice === 'high' ? 'selected' : ''}" onclick="setCasinoSel('choice','high')">Zon 9–12</button>
       `;
 
-    const canPlay = p.cash >= casinoSel.bet;
     openModal({
       bannerBg: 'linear-gradient(135deg, #b45309, #451a03)',
       icon: '🎰',
@@ -3262,14 +3337,14 @@
         <div class="qty-grid">${betBtns}</div>
         <div style="font-size:0.74rem; color:var(--muted); font-weight:700;">2. Pilih Mod Permainan (1× D12):</div>
         <div class="grid-2">
-          <button class="qty-btn ${casinoSel.mode === 'classic' ? 'selected' : ''}" onclick="setCasinoSel('mode','classic')">Mod Klasik (Menang 2×)</button>
-          <button class="qty-btn ${casinoSel.mode === 'high_roller' ? 'selected' : ''}" onclick="setCasinoSel('mode','high_roller')">High-Roller (Menang 3×)</button>
+          <button class="qty-btn ${casinoSel.mode === 'classic' ? 'selected' : ''}" onclick="setCasinoSel('mode','classic')">Mod Klasik (2×)</button>
+          <button class="qty-btn ${casinoSel.mode === 'high_roller' ? 'selected' : ''}" onclick="setCasinoSel('mode','high_roller')">High-Roller (3×)</button>
         </div>
         <div style="font-size:0.74rem; color:var(--muted); font-weight:700;">3. Pilihan Tekaan Anda:</div>
         <div style="display:grid; grid-template-columns:repeat(${casinoSel.mode === 'classic' ? 2 : 3}, 1fr); gap:6px;">${choiceBtns}</div>
       `,
       footerHtml: `
-        <button class="btn btn-gold" onclick="window.act('CASINO_PLAY', {bet:${casinoSel.bet}, mode:'${casinoSel.mode}', choice:'${casinoSel.choice}'})" ${canPlay ? '' : 'disabled'}>🎲 Baling D12 (Taruh RM${fmt(casinoSel.bet)})</button>
+        <button class="btn btn-gold" onclick="window.act('CASINO_PLAY', {bet:${casinoSel.bet}, mode:'${casinoSel.mode}', choice:'${casinoSel.choice}'})" ${p.cash >= casinoSel.bet ? '' : 'disabled'}>🎲 Baling D12 (RM${fmt(casinoSel.bet)})</button>
         <button class="btn btn-sec" onclick="window.act('CASINO_SKIP')">Keluar Selamat</button>
       `
     });
@@ -3281,7 +3356,7 @@
     openCasinoModal();
   };
 
-  // --- I. KATEGORI 5 — #72 BURSA SAHAM (DIVIDEN & PINJAMAN BANK) ---
+  // --- I. KATEGORI 5: BURSA SAHAM (#72) ---
   window.openStockExchangeModal = function () {
     const p = curPlayer();
     const div = K5.previewStockDividend(G, p.id);
@@ -3317,12 +3392,12 @@
     let loanHtml = '';
     if (p.loan) {
       loanHtml = `
-        <div class="asset-card" style="border-color:#f97316;">
+        <div class="asset-item" style="border-color:#f97316;">
           <div class="asset-top">
             <strong>🏦 Pinjaman Bank Aktif (Baki ${p.loan.roundsLeft} Pusingan)</strong>
             <strong style="color:#fdba74;">RM${fmt(p.loan.amountOwed)}</strong>
           </div>
-          <div class="asset-acts">
+          <div class="asset-btns">
             <button class="btn btn-green btn-sm" onclick="doManageAct('REPAY_LOAN_EARLY')" ${p.cash < p.loan.amountOwed ? 'disabled' : ''}>✅ Langsai Awal (RM${fmt(p.loan.amountOwed)})</button>
           </div>
         </div>
@@ -3347,12 +3422,12 @@
             btns += `<button class="btn btn-green btn-sm" onclick="doManageAct('REDEEM', ${idx})" ${p.cash < t.redeemCost ? 'disabled' : ''}>🔓 Tebus (RM${fmt(t.redeemCost)})</button>`;
           }
           return `
-            <div class="asset-card">
+            <div class="asset-item">
               <div class="asset-top">
                 <div style="display:flex; align-items:center; gap:6px;"><span class="swatch" style="background:${sw};"></span><strong>${esc(t.name)} (#${idx})</strong></div>
                 <strong style="color:#fde047;">${status}</strong>
               </div>
-              <div class="asset-acts">${btns || '<small style="color:var(--muted);">Tiada tindakan</small>'}</div>
+              <div class="asset-btns">${btns || '<small style="color:var(--muted);">Tiada tindakan</small>'}</div>
             </div>
           `;
         }).join('');
@@ -3365,7 +3440,7 @@
       bannerBg: 'linear-gradient(135deg, #0f172a, #1e293b)',
       icon: '🏠',
       title: `URUS ASET — ${p.name}`,
-      sub: `Tunai: RM${fmt(p.cash)} • Jual Bangunan 50% • Gadai 50% / Tebus +20%`,
+      sub: `Tunai: RM${fmt(p.cash)} • Jual 50% • Gadai 50% / Tebus +20%`,
       kind: 'manage',
       bodyHtml: `${loanHtml}${listHtml}`,
       footerHtml: `${debtBtn}<button class="btn btn-sec" onclick="closeModal()">Tutup</button>`
@@ -3387,10 +3462,7 @@
       title: `ISYTIHAR BANKRAP — ${p.name}?`,
       sub: 'Peraturan v1.4: Semua aset terus pulang kepada Bank',
       bodyHtml: `<div class="desc-box" style="border-color:#ef4444;">Anda akan tersingkir daripada permainan. Semua tanah, ladang, hab, dan utiliti milik anda akan dipulangkan kepada Bank untuk dibeli semula pemain lain.</div>`,
-      footerHtml: `
-        <button class="btn btn-red" onclick="window.act('DECLARE_BANKRUPT')">💀 Sahkan Bankrap</button>
-        <button class="btn btn-sec" onclick="closeModal()">Batal</button>
-      `
+      footerHtml: `<button class="btn btn-red" onclick="window.act('DECLARE_BANKRUPT')">💀 Sahkan Bankrap</button><button class="btn btn-sec" onclick="closeModal()">Batal</button>`
     });
   };
 
@@ -3465,11 +3537,11 @@
 
     const chkProps = (arr, cls) => arr.length === 0
       ? '<small style="color:var(--muted);">Tiada aset kosong</small>'
-      : arr.map((i) => `<label class="barter-chk"><input type="checkbox" class="${cls}" value="${i}" /><span>${esc(TILES[i].name)}${G.props[i].mortgaged ? ' [GADAI]' : ''}</span></label>`).join('');
+      : arr.map((i) => `<label class="check-row"><input type="checkbox" class="${cls}" value="${i}" /><span>${esc(TILES[i].name)}${G.props[i].mortgaged ? ' [GADAI]' : ''}</span></label>`).join('');
 
     const chkCards = (pl, pfx) =>
-      (pl.cards.rentShield > 0 ? `<label class="barter-chk"><input type="checkbox" id="${pfx}_sh" /><span>🛡️ 1× Kalis Sewa</span></label>` : '') +
-      (pl.cards.jailFree > 0 ? `<label class="barter-chk"><input type="checkbox" id="${pfx}_jl" /><span>🗝️ 1× Bebas Penjara</span></label>` : '');
+      (pl.cards.rentShield > 0 ? `<label class="check-row"><input type="checkbox" id="${pfx}_sh" /><span>🛡️ 1× Kalis Sewa</span></label>` : '') +
+      (pl.cards.jailFree > 0 ? `<label class="check-row"><input type="checkbox" id="${pfx}_jl" /><span>🗝️ 1× Bebas Penjara</span></label>` : '');
 
     openModal({
       bannerBg: 'linear-gradient(135deg, #5b21b6, #0f172a)',
@@ -3564,20 +3636,23 @@
   // 10. INISIALISASI APLIKASI
   // =========================================================================
   document.addEventListener('DOMContentLoaded', () => {
-    if (!verifyAllModulesLoaded()) return;
+    try {
+      if (!verifyAllModulesLoaded()) return;
 
-    TILES = buildMasterBoardMetadata();
-    buildBoardDOM();
-    bindCameraEvents();
-    setupOnlineCallbacks();
-    window.renderSoloNameInputs();
+      TILES = buildMasterBoardMetadata();
+      buildBoardDOM();
+      bindCameraEvents();
+      setupOnlineCallbacks();
+      window.renderSoloNameInputs();
 
-    // Kesan kod bilik automatik daripada pautan jemputan (?room=XXXXX)
-    const detectedCode = NET.detectRoomCodeFromUrl();
-    if (detectedCode) {
-      window.switchLobbyTab('join');
-      document.getElementById('joinCode').value = detectedCode;
-      showLobbyAlert(`🔗 Kod bilik ${detectedCode} dikesan daripada pautan! Masukkan nama & password untuk masuk.`, 'info');
+      const detectedCode = NET.detectRoomCodeFromUrl();
+      if (detectedCode) {
+        window.switchLobbyTab('join');
+        document.getElementById('joinCode').value = detectedCode;
+        showLobbyAlert(`🔗 Kod bilik ${detectedCode} dikesan daripada pautan! Masukkan nama & password untuk masuk.`, 'info');
+      }
+    } catch (err) {
+      showLobbyAlert(`⚠️ Ralat permulaan: ${err.message}`, 'danger');
     }
   });
 })();
