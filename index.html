@@ -35,7 +35,7 @@
       --amber: #f59e0b;
       --blue: #38bdf8;
       --purple: #a855f7;
-      --board-size: 1640px;
+      --board-size: 1720px;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -311,8 +311,8 @@
       width: 100%;
       height: 100%;
       display: grid;
-      grid-template-columns: repeat(20, 1fr);
-      grid-template-rows: repeat(20, 1fr);
+      grid-template-columns: repeat(21, 1fr);
+      grid-template-rows: repeat(21, 1fr);
       gap: 2px;
       padding: 6px;
       background: #14261a;
@@ -457,8 +457,8 @@
 
     /* Tengah Papan 20x20 — Felt Hijau Klasik Saidina + Extreme Vault & Arena */
     .board-center {
-      grid-row: 2 / 20;
-      grid-column: 2 / 20;
+      grid-row: 2 / 21;
+      grid-column: 2 / 21;
       background: radial-gradient(circle at center, #b7df93 0%, #89bc61 52%, #528238 100%);
       border-radius: 10px;
       border: 3px solid #365314;
@@ -1330,7 +1330,7 @@
   let barterTargetId = null;
   let lastAutoPromptKey = '';
 
-  const BOARD_PX = 1640;
+  const BOARD_PX = 1720;
   const cam = {
     x: 0, y: 0, scale: 0.45,
     dragging: false, moved: false,
@@ -1669,14 +1669,15 @@
   // 5. PEMBINAAN PAPAN 20x20 & ENJIN KAMERA (PAN, WHEEL, PINCH & AUTO-ZOOM)
   // =========================================================================
   function getGridCoords(idx) {
-    if (idx === 0) return { row: 20, col: 20 };
-    if (idx >= 1 && idx <= 19) return { row: 20, col: 20 - idx };
-    if (idx === 20) return { row: 20, col: 1 };
-    if (idx >= 21 && idx <= 39) return { row: 20 - (idx - 20), col: 1 };
+    // 80 petak perimeter (4 penjuru + 19 petak setiap sisi) memerlukan grid CSS 21x21
+    if (idx === 0) return { row: 21, col: 21 };
+    if (idx >= 1 && idx <= 19) return { row: 21, col: 21 - idx };
+    if (idx === 20) return { row: 21, col: 1 };
+    if (idx >= 21 && idx <= 39) return { row: 21 - (idx - 20), col: 1 };
     if (idx === 40) return { row: 1, col: 1 };
     if (idx >= 41 && idx <= 59) return { row: 1, col: 1 + (idx - 40) };
-    if (idx === 60) return { row: 1, col: 20 };
-    return { row: 1 + (idx - 60), col: 20 };
+    if (idx === 60) return { row: 1, col: 21 };
+    return { row: 1 + (idx - 60), col: 21 };
   }
 
   function buildBoardDOM() {
